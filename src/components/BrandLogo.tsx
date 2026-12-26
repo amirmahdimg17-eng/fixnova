@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { SITE_CONFIG } from "@/data/site";
 
 interface BrandLogoProps {
@@ -53,14 +52,13 @@ export function BrandLogo({ asHeadingLink = false, compact = false }: BrandLogoP
 
   if (asHeadingLink) {
     return (
-      <Link
-        href="/"
-        prefetch={true}
+      <a
+        href="/fixnova/"
         aria-label="فیکس نوا — صفحه اصلی"
         className="group inline-flex items-center justify-center rounded-2xl px-3 py-1 transition-transform duration-200 hover:scale-[1.02]"
       >
         {content}
-      </Link>
+      </a>
     );
   }
 

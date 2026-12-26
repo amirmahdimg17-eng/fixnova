@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 import { notFound } from "next/navigation";
 import { BrandLogo } from "@/components/BrandLogo";
 import { FaqAccordion } from "@/components/FaqAccordion";
@@ -127,14 +126,13 @@ export default async function BrandPage({
 
       <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 pt-6 sm:px-6">
         <BrandLogo asHeadingLink compact />
-        <Link
-          href="/"
-          prefetch={true}
+        <a
+          href="/fixnova/"
           className="glass-pill inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-medium text-[#F4F3F1] transition-colors hover:border-[#FFA069]/35 hover:text-[#FFB082]"
         >
           <span>بازگشت به صفحه اصلی</span>
           <ArrowLeftIcon className="h-3.5 w-3.5" />
-        </Link>
+        </a>
       </header>
 
       <main id="main-content" className="flex-1">
@@ -143,9 +141,9 @@ export default async function BrandPage({
           <nav aria-label="مسیر صفحه" className="mb-6 text-xs text-[#9E9EA8]">
             <ol className="flex items-center gap-2">
               <li>
-                <Link href="/" prefetch={true} className="hover:text-[#F4F3F1]">
+                <a href="/fixnova/" className="hover:text-[#F4F3F1]">
                   فیکس نوا
-                </Link>
+                </a>
               </li>
               <li aria-hidden="true">/</li>
               <li className="text-[#FFA069]">تعمیر تلویزیون {brand.nameFa}</li>
@@ -271,17 +269,16 @@ export default async function BrandPage({
             </h2>
             <div className="mt-4 flex flex-wrap gap-2.5">
               {siblingBrands.map((b) => (
-                <Link
+                <a
                   key={b.slug}
-                  href={`/brands/${b.slug}`}
-                  prefetch={true}
+                  href={`/fixnova/brands/${b.slug}/`}
                   className="glass-pill inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-medium text-[#D6D6DF] transition-colors hover:border-[#FFA069]/35 hover:text-[#FFB082]"
                 >
                   <span>تعمیر {b.nameFa}</span>
                   <span dir="ltr" className="font-latin text-[10px] text-[#7E7E8A]">
                     {b.nameEn}
                   </span>
-                </Link>
+                </a>
               ))}
             </div>
           </div>

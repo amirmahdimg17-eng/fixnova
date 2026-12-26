@@ -1,7 +1,6 @@
 "use client";
 
 import { m } from "framer-motion";
-import Link from "next/link";
 import { useState } from "react";
 import { BRANDS } from "@/data/brands";
 import { ScrollReveal } from "./ScrollReveal";
@@ -39,9 +38,8 @@ export function BrandDock() {
           const isHovered = hoveredSlug === brand.slug;
           return (
             <ScrollReveal key={brand.slug} delay={(idx % 5) * 0.045} amount={0.12}>
-              <Link
-                href={`/brands/${brand.slug}`}
-                prefetch={true}
+              <a
+                href={`/fixnova/brands/${brand.slug}/`}
                 onMouseEnter={() => setHoveredSlug(brand.slug)}
                 onFocus={() => setHoveredSlug(brand.slug)}
                 onBlur={() => setHoveredSlug(null)}
@@ -87,7 +85,7 @@ export function BrandDock() {
                   <span>جزئیات</span>
                   <ArrowLeftIcon className="h-3 w-3 transition-transform duration-200 group-hover:-translate-x-0.5" />
                 </span>
-              </Link>
+              </a>
             </ScrollReveal>
           );
         })}
