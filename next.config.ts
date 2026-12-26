@@ -2,6 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   output: "export",
+  basePath: "/fixnova",
+  assetPrefix: "/fixnova/",
   poweredByHeader: false,
   reactStrictMode: true,
   compress: true,
