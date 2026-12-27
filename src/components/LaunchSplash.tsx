@@ -2,73 +2,64 @@
 
 import { useEffect, useState } from "react";
 import { SITE_CONFIG } from "@/data/site";
+import { IS_CAPACITOR_BUILD } from "@/lib/paths";
 
 const SPLASH_SESSION_KEY = "fixnova_splash_shown_v1";
 
 /**
- * Ultra-smooth GPU-accelerated splash screen that seamlessly takes over from the
- * native Android 12+ splash screen once per app launch.
- * - Calls SplashScreen.hide() on the first painted frame so the handoff is invisible.
- * - Only runs inside Capacitor native builds OR once per session.
- * - Completely unmounts after cross-fading out to free GPU & DOM memory (CLS = 0).
+ * Ultra-smooth GPU-accelerated splash screen for the Capacitor Android app.
+ * - Rendered IMMEDIATELY on frame 0 when IS_CAPACITOR_BUILD is true (never flashes home page first).
+ * - A synchronous <script> in layout.tsx sets html[data-splash-done="1"] on repeat in-session
+ *   page loads so navigating to brand pages hides the splash on frame 0 with zero flicker.
+ * - Hides the native Android splash right after mount and unmounts cleanly after fade-out.
+ * - Returns null immediately on web/GitHub Pages builds so web LCP stays 100.
  */
 export function LaunchSplash() {
-  const [phase, setPhase] = useState<"idle" | "enter" | "exit" | "done">("idle");
+  const [phase, setPhase] = useState<"enter" | "exit" | "done">(
+    IS_CAPACITOR_BUILD ? "enter" : "done"
+  );
 
   useEffect(() => {
+    if (!IS_CAPACITOR_BUILD) return;
+
     let cancelled = false;
     let enterTimer: number | null = null;
     let unmountTimer: number | null = null;
 
-    const run = async () => {
-      let isNative = false;
-      try {
-        const { Capacitor } = await import("@capacitor/core");
-        isNative = Capacitor.isNativePlatform();
-      } catch {
-        isNative = false;
-      }
-
-      // Only show the animated takeover splash inside the native app (keeps web LCP instant!).
-      if (!isNative) {
-        if (!cancelled) setPhase("done");
-        return;
-      }
-
-      // Hide native Android splash on the exact first rendered frame
-      try {
-        const { SplashScreen } = await import("@capacitor/splash-screen");
+    // Hide the native Android splash right as our animated splash is already painted
+    import("@capacitor/splash-screen")
+      .then(({ SplashScreen }) => {
         window.requestAnimationFrame(() => {
-          SplashScreen.hide({ fadeOutDuration: 120 }).catch(() => {});
+          SplashScreen.hide({ fadeOutDuration: 100 }).catch(() => {});
         });
-      } catch {
-        // Ignore
-      }
+      })
+      .catch(() => {});
 
-      // Show only once per cold launch (not on internal page navigations)
-      try {
-        if (window.sessionStorage.getItem(SPLASH_SESSION_KEY) === "1") {
+    // Check if intro was already played during this app launch session
+    try {
+      if (window.sessionStorage.getItem(SPLASH_SESSION_KEY) === "1") {
+        window.requestAnimationFrame(() => {
           if (!cancelled) setPhase("done");
-          return;
-        }
-        window.sessionStorage.setItem(SPLASH_SESSION_KEY, "1");
-      } catch {
-        // Ignore storage restrictions
+        });
+        return () => {
+          cancelled = true;
+        };
       }
+      window.sessionStorage.setItem(SPLASH_SESSION_KEY, "1");
+    } catch {
+      // Proceed with intro if storage is unavailable
+    }
 
-      if (cancelled) return;
-      setPhase("enter");
+    enterTimer = window.setTimeout(() => {
+      if (!cancelled) setPhase("exit");
+    }, 1250);
 
-      enterTimer = window.setTimeout(() => {
-        if (!cancelled) setPhase("exit");
-      }, 1150);
-
-      unmountTimer = window.setTimeout(() => {
-        if (!cancelled) setPhase("done");
-      }, 1620);
-    };
-
-    run();
+    unmountTimer = window.setTimeout(() => {
+      if (!cancelled) {
+        document.documentElement.dataset.splashDone = "1";
+        setPhase("done");
+      }
+    }, 1720);
 
     return () => {
       cancelled = true;
@@ -77,12 +68,13 @@ export function LaunchSplash() {
     };
   }, []);
 
-  if (phase === "done" || phase === "idle") return null;
+  if (phase === "done") return null;
 
   const isExiting = phase === "exit";
 
   return (
     <div
+      id="fixnova-launch-splash"
       aria-hidden="true"
       className={`fixed inset-0 z-[120] flex flex-col items-center justify-center bg-[#121216] transition-opacity duration-[450ms] ease-[cubic-bezier(0.22,1,0.36,1)] ${
         isExiting ? "pointer-events-none opacity-0" : "opacity-100"

@@ -10,7 +10,6 @@ import {
   sanitizeInput,
 } from "@/lib/persian";
 import { triggerLightHaptic } from "@/lib/haptics";
-import { ScrollReveal } from "./ScrollReveal";
 import { CheckIcon, SendIcon, ShieldBanIcon } from "./icons";
 
 const MessengerModal = dynamic(() => import("./MessengerModal"), {
@@ -183,9 +182,9 @@ export function RepairFormSection({ defaultBrand = "" }: RepairFormSectionProps)
     <section
       id="request-form"
       aria-labelledby="request-form-heading"
-      className="cv-section mx-auto w-full max-w-4xl px-4 py-16 sm:px-6 sm:py-24"
+      className="mx-auto w-full max-w-4xl px-4 py-16 sm:px-6 sm:py-24"
     >
-      <ScrollReveal className="mx-auto max-w-2xl text-center">
+      <div className="mx-auto max-w-2xl text-center">
         <span className="glass-pill inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-medium text-[#FFA069]">
           ثبت سفارش سریع و مستقیم
         </span>
@@ -198,9 +197,9 @@ export function RepairFormSection({ defaultBrand = "" }: RepairFormSectionProps)
         <p className="mt-3 text-sm leading-7 text-[#9E9EA8] sm:text-base">
           با تکمیل دقیق فیلدها، دکمه ارسال روشن می‌شود و می‌توانید درخواست را مستقیماً در واتساپ، تلگرام، بله یا ایتا بفرستید.
         </p>
-      </ScrollReveal>
+      </div>
 
-      <ScrollReveal delay={0.06} amount={0.1}>
+      <div>
         <form
           onSubmit={handleSubmit}
           noValidate
@@ -485,7 +484,7 @@ export function RepairFormSection({ defaultBrand = "" }: RepairFormSectionProps)
             </button>
           </div>
         </form>
-      </ScrollReveal>
+      </div>
 
       {modalOpen && (
         <MessengerModal

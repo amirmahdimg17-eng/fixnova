@@ -8,6 +8,7 @@ import { LaunchSplash } from "@/components/LaunchSplash";
 import { OfflineGuard } from "@/components/OfflineGuard";
 import { NativeShellBridge } from "@/components/NativeShellBridge";
 import { SITE_CONFIG } from "@/data/site";
+import { IS_CAPACITOR_BUILD } from "@/lib/paths";
 
 const vazirmatn = Vazirmatn({
   subsets: ["arabic"],
@@ -104,6 +105,15 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <meta httpEquiv="Content-Security-Policy" content={CSP_POLICY} />
+        {IS_CAPACITOR_BUILD && (
+          <script
+            // Synchronous pre-paint check so repeat in-session page loads never flash splash
+            dangerouslySetInnerHTML={{
+              __html:
+                'try{if(sessionStorage.getItem("fixnova_splash_shown_v1")==="1"){document.documentElement.dataset.splashDone="1"}}catch(e){}',
+            }}
+          />
+        )}
       </head>
       <body className="native-app-shell relative min-h-full overflow-x-clip bg-[#121216] text-[#F4F3F1] antialiased">
         <a

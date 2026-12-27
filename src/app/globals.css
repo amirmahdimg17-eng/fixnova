@@ -85,6 +85,11 @@ pre {
   padding-right: env(safe-area-inset-right, 0px);
 }
 
+/* Hide animated splash immediately on repeat in-session page navigations */
+html[data-splash-done="1"] #fixnova-launch-splash {
+  display: none !important;
+}
+
 /* Animated Launch Splash GPU keyframes */
 @keyframes splash-logo-in {
   from {
