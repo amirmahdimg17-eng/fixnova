@@ -20,6 +20,8 @@ export const SITE_CONFIG = {
     baleUrl: "https://ble.ir",
     eitaaUrl: "https://web.eitaa.com",
   },
+  androidApkUrl:
+    "https://github.com/amirmahdimg17-eng/fixnova/releases/download/v1.0.0/fixnova.apk",
 } as const;
 
 export const TV_SIZES = [

@@ -1,7 +1,9 @@
 import { SITE_CONFIG } from "@/data/site";
+import { IS_CAPACITOR_BUILD } from "@/lib/paths";
 import { BrandLogo } from "./BrandLogo";
 import {
   ClockIcon,
+  DownloadIcon,
   PhoneIcon,
   ShieldCheckIcon,
   TelegramIcon,
@@ -27,6 +29,23 @@ export function Footer() {
                 {SITE_CONFIG.serviceHours}
               </span>
             </div>
+
+            {!IS_CAPACITOR_BUILD && (
+              <a
+                href={SITE_CONFIG.androidApkUrl}
+                download="fixnova.apk"
+                aria-label="دانلود مستقیم اپلیکیشن اندروید فیکس نوا (فایل APK)"
+                className="glass-panel group inline-flex items-center gap-2.5 rounded-2xl px-4 py-2.5 text-xs font-semibold text-[#F4F3F1] transition-colors hover:border-[#FFA069]/40 hover:text-[#FFB082]"
+              >
+                <span className="icon-tactile flex h-7 w-7 items-center justify-center rounded-xl bg-[#FFA069]/15 text-[#FFA069]">
+                  <DownloadIcon className="h-4 w-4" />
+                </span>
+                <span>دانلود مستقیم اپلیکیشن اندروید</span>
+                <span dir="ltr" className="font-latin text-[10px] font-medium text-[#9E9EA8]">
+                  fixnova.apk
+                </span>
+              </a>
+            )}
           </div>
 
           {/* Contact & Messengers */}

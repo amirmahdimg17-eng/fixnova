@@ -210,6 +210,16 @@ export function MessageCircleIcon(props: IconProps) {
   );
 }
 
+export function DownloadIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <path d="M12 4v11" />
+      <path d="m7.5 11.5 4.5 4.5 4.5-4.5" />
+      <path d="M5 19.5h14" />
+    </BaseIcon>
+  );
+}
+
 export function FaultIcon({ icon, className = "w-5 h-5" }: { icon: FaultIconKey; className?: string }) {
   switch (icon) {
     case "backlight":
