@@ -1,9 +1,11 @@
 "use client";
 
+import { triggerLightHaptic } from "@/lib/haptics";
 import { ArrowLeftIcon, SparkleIcon } from "./icons";
 
 export function HeroCtas() {
   const openBot = () => {
+    triggerLightHaptic();
     window.dispatchEvent(new CustomEvent("fixnova:open-bot"));
   };
 
@@ -11,6 +13,9 @@ export function HeroCtas() {
     <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row sm:gap-4">
       <a
         href="#request-form"
+        onClick={() => {
+          triggerLightHaptic();
+        }}
         className="group inline-flex w-full items-center justify-center gap-2 rounded-2xl bg-[#FFA069] px-7 py-3.5 text-sm font-bold text-[#121216] shadow-[0_12px_34px_-10px_rgba(255,160,105,0.65)] transition-transform duration-200 hover:scale-[1.02] hover:bg-[#FFB082] active:scale-[0.98] sm:w-auto"
       >
         <span>ثبت درخواست تعمیر</span>

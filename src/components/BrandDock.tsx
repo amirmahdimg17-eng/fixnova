@@ -3,6 +3,8 @@
 import { m } from "framer-motion";
 import { useState } from "react";
 import { BRANDS } from "@/data/brands";
+import { triggerLightHaptic } from "@/lib/haptics";
+import { withBasePath } from "@/lib/paths";
 import { ScrollReveal } from "./ScrollReveal";
 import { ArrowLeftIcon, BrandBadgeMark } from "./icons";
 
@@ -39,7 +41,10 @@ export function BrandDock() {
           return (
             <ScrollReveal key={brand.slug} delay={(idx % 5) * 0.045} amount={0.12}>
               <a
-                href={`/fixnova/brands/${brand.slug}/`}
+                href={withBasePath(`/brands/${brand.slug}/`)}
+                onClick={() => {
+                  triggerLightHaptic();
+                }}
                 onMouseEnter={() => setHoveredSlug(brand.slug)}
                 onFocus={() => setHoveredSlug(brand.slug)}
                 onBlur={() => setHoveredSlug(null)}

@@ -32,7 +32,10 @@ export function FixNovaBotLoader() {
 
   return (
     <>
-      <div className="fixed bottom-6 right-6 z-40">
+      <div
+        className="fixed right-6 z-40"
+        style={{ bottom: "calc(1.5rem + env(safe-area-inset-bottom, 0px))" }}
+      >
         <button
           type="button"
           onClick={openDrawer}

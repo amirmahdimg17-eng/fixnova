@@ -16,6 +16,7 @@ import {
 } from "@/components/icons";
 import { BRANDS, getBrandBySlug } from "@/data/brands";
 import { SITE_CONFIG } from "@/data/site";
+import { withBasePath } from "@/lib/paths";
 
 export function generateStaticParams() {
   return BRANDS.map((brand) => ({
@@ -127,7 +128,7 @@ export default async function BrandPage({
       <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 pt-6 sm:px-6">
         <BrandLogo asHeadingLink compact />
         <a
-          href="/fixnova/"
+          href={withBasePath("/")}
           className="glass-pill inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-medium text-[#F4F3F1] transition-colors hover:border-[#FFA069]/35 hover:text-[#FFB082]"
         >
           <span>بازگشت به صفحه اصلی</span>
@@ -141,7 +142,7 @@ export default async function BrandPage({
           <nav aria-label="مسیر صفحه" className="mb-6 text-xs text-[#9E9EA8]">
             <ol className="flex items-center gap-2">
               <li>
-                <a href="/fixnova/" className="hover:text-[#F4F3F1]">
+                <a href={withBasePath("/")} className="hover:text-[#F4F3F1]">
                   فیکس نوا
                 </a>
               </li>
@@ -271,7 +272,7 @@ export default async function BrandPage({
               {siblingBrands.map((b) => (
                 <a
                   key={b.slug}
-                  href={`/fixnova/brands/${b.slug}/`}
+                  href={withBasePath(`/brands/${b.slug}/`)}
                   className="glass-pill inline-flex items-center gap-1.5 rounded-xl px-3.5 py-2 text-xs font-medium text-[#D6D6DF] transition-colors hover:border-[#FFA069]/35 hover:text-[#FFB082]"
                 >
                   <span>تعمیر {b.nameFa}</span>

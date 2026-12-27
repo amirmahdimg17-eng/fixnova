@@ -4,6 +4,9 @@ import "./globals.css";
 import { MotionProvider } from "@/components/MotionProvider";
 import { AmbientGlowLoader } from "@/components/AmbientGlowLoader";
 import { FixNovaBotLoader } from "@/components/FixNovaBotLoader";
+import { LaunchSplash } from "@/components/LaunchSplash";
+import { OfflineGuard } from "@/components/OfflineGuard";
+import { NativeShellBridge } from "@/components/NativeShellBridge";
 import { SITE_CONFIG } from "@/data/site";
 
 const vazirmatn = Vazirmatn({
@@ -26,6 +29,9 @@ export const viewport: Viewport = {
   themeColor: "#121216",
   width: "device-width",
   initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+  viewportFit: "cover",
 };
 
 export const metadata: Metadata = {
@@ -77,6 +83,18 @@ export const metadata: Metadata = {
   },
 };
 
+const CSP_POLICY = [
+  "default-src 'self' https://localhost capacitor://localhost",
+  "script-src 'self' 'unsafe-inline' https://trustseal.enamad.ir",
+  "style-src 'self' 'unsafe-inline'",
+  "img-src 'self' data: blob: https://trustseal.enamad.ir",
+  "font-src 'self' data:",
+  "connect-src 'self' https://fixnova.ir https://trustseal.enamad.ir",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self'",
+].join("; ");
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
@@ -84,18 +102,24 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       dir="rtl"
       className={`${vazirmatn.variable} ${plusJakartaSans.variable} h-full`}
     >
-      <body className="relative min-h-full overflow-x-clip bg-[#121216] text-[#F4F3F1] antialiased">
+      <head>
+        <meta httpEquiv="Content-Security-Policy" content={CSP_POLICY} />
+      </head>
+      <body className="native-app-shell relative min-h-full overflow-x-clip bg-[#121216] text-[#F4F3F1] antialiased">
         <a
           href="#main-content"
           className="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:right-4 focus:z-[100] focus:rounded-xl focus:bg-[#FFA069] focus:px-4 focus:py-2 focus:text-sm focus:font-bold focus:text-[#121216]"
         >
           رفتن به محتوای اصلی
         </a>
+        <LaunchSplash />
+        <NativeShellBridge />
+        <OfflineGuard />
         {/* Strictly isolated fixed ambient background glow canvas */}
         <div aria-hidden="true" className="bg-ambient-canvas" />
         <AmbientGlowLoader />
         <MotionProvider>
-          <div className="relative z-10 flex min-h-svh flex-col">
+          <div className="safe-area-root relative z-10 flex min-h-svh flex-col">
             {children}
           </div>
           <FixNovaBotLoader />

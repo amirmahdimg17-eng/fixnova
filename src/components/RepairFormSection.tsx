@@ -9,6 +9,7 @@ import {
   normalizeIranianMobile,
   sanitizeInput,
 } from "@/lib/persian";
+import { triggerLightHaptic } from "@/lib/haptics";
 import { ScrollReveal } from "./ScrollReveal";
 import { CheckIcon, SendIcon, ShieldBanIcon } from "./icons";
 
@@ -160,6 +161,7 @@ export function RepairFormSection({ defaultBrand = "" }: RepairFormSectionProps)
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    triggerLightHaptic();
     if (!isValid) {
       setTouched({
         firstName: true,

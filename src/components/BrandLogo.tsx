@@ -1,4 +1,5 @@
 import { SITE_CONFIG } from "@/data/site";
+import { withBasePath } from "@/lib/paths";
 
 interface BrandLogoProps {
   asHeadingLink?: boolean;
@@ -53,7 +54,7 @@ export function BrandLogo({ asHeadingLink = false, compact = false }: BrandLogoP
   if (asHeadingLink) {
     return (
       <a
-        href="/fixnova/"
+        href={withBasePath("/")}
         aria-label="فیکس نوا — صفحه اصلی"
         className="group inline-flex items-center justify-center rounded-2xl px-3 py-1 transition-transform duration-200 hover:scale-[1.02]"
       >

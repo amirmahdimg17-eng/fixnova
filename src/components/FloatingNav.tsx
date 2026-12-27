@@ -206,7 +206,8 @@ export function FloatingNav() {
   return (
     <nav
       aria-label="منوی ناوبری اصلی"
-      className="sticky top-3 z-40 mx-auto mt-3 w-fit max-w-[calc(100vw-1.5rem)]"
+      className="sticky z-40 mx-auto mt-3 w-fit max-w-[calc(100vw-1.5rem)]"
+      style={{ top: "calc(0.75rem + env(safe-area-inset-top, 0px))" }}
       onMouseLeave={() => setHoveredSection(null)}
     >
       <div
