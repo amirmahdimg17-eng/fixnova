@@ -91,6 +91,10 @@ export const metadata: Metadata = {
       "max-video-preview": -1,
     },
   },
+  // Google Search Console verification — uncomment and paste your verification token:
+  // verification: {
+  //   google: "PASTE_GOOGLE_SITE_VERIFICATION_TOKEN_HERE",
+  // },
 };
 
 const CSP_POLICY = [
