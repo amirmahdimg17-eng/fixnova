@@ -113,12 +113,46 @@ html[data-splash-done="1"] #fixnova-launch-splash {
   }
 }
 
+@keyframes splash-write-rtl {
+  from {
+    opacity: 0.25;
+    clip-path: inset(0 0 0 100%);
+    transform: translate3d(0, 8px, 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0 0 0%);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes splash-write-ltr {
+  from {
+    opacity: 0.2;
+    clip-path: inset(0 100% 0 0);
+    transform: translate3d(0, 6px, 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: inset(0 0% 0 0);
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 .splash-logo-enter {
-  animation: splash-logo-in 560ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: splash-logo-in 540ms cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .splash-word-enter {
   animation: splash-word-in 520ms cubic-bezier(0.22, 1, 0.36, 1) 180ms both;
+}
+
+.splash-write-rtl {
+  animation: splash-write-rtl 680ms cubic-bezier(0.22, 1, 0.36, 1) 240ms both;
+}
+
+.splash-write-ltr {
+  animation: splash-write-ltr 640ms cubic-bezier(0.22, 1, 0.36, 1) 460ms both;
 }
 
 .splash-sub-enter {
@@ -459,6 +493,8 @@ textarea::-webkit-resizer {
   }
   .splash-logo-enter,
   .splash-word-enter,
+  .splash-write-rtl,
+  .splash-write-ltr,
   .splash-sub-enter,
   .offline-pulse,
   .offline-shake {
