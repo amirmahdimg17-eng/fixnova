@@ -31,20 +31,25 @@ export function Footer() {
             </div>
 
             {!IS_CAPACITOR_BUILD && (
-              <a
-                href={SITE_CONFIG.androidApkUrl}
-                download="fixnova.apk"
-                aria-label="دانلود مستقیم اپلیکیشن اندروید فیکس نوا (فایل APK)"
-                className="glass-panel group inline-flex items-center gap-2.5 rounded-2xl px-4 py-2.5 text-xs font-semibold text-[#F4F3F1] transition-colors hover:border-[#FFA069]/40 hover:text-[#FFB082]"
-              >
-                <span className="icon-tactile flex h-7 w-7 items-center justify-center rounded-xl bg-[#FFA069]/15 text-[#FFA069]">
-                  <DownloadIcon className="h-4 w-4" />
-                </span>
-                <span>دانلود مستقیم اپلیکیشن اندروید</span>
-                <span dir="ltr" className="font-latin text-[10px] font-medium text-[#9E9EA8]">
-                  fixnova.apk
-                </span>
-              </a>
+              <div className="space-y-1.5">
+                <a
+                  href={SITE_CONFIG.androidApkUrl}
+                  download="fixnova.apk"
+                  aria-label="دانلود مستقیم اپلیکیشن اندروید فیکس نوا (فایل APK)"
+                  className="glass-panel group inline-flex items-center gap-2.5 rounded-2xl px-4 py-2.5 text-xs font-semibold text-[#F4F3F1] transition-colors hover:border-[#FFA069]/40 hover:text-[#FFB082]"
+                >
+                  <span className="icon-tactile flex h-7 w-7 items-center justify-center rounded-xl bg-[#FFA069]/15 text-[#FFA069]">
+                    <DownloadIcon className="h-4 w-4" />
+                  </span>
+                  <span>دانلود مستقیم اپلیکیشن اندروید</span>
+                  <span dir="ltr" className="font-latin text-[10px] font-medium text-[#9E9EA8]">
+                    fixnova.apk
+                  </span>
+                </a>
+                <p className="max-w-xs text-[11px] leading-5 text-[#7E7E8A]">
+                  در صورت نمایش پیام تأیید اندروید هنگام نصب مستقیم، روی «جزئیات بیشتر (More details)» و سپس «نصب به هر حال (Install anyway)» بزنید.
+                </p>
+              </div>
             )}
           </div>
 

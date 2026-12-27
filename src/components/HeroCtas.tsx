@@ -40,18 +40,23 @@ export function HeroCtas() {
       </div>
 
       {!IS_CAPACITOR_BUILD && (
-        <a
-          href={SITE_CONFIG.androidApkUrl}
-          download="fixnova.apk"
-          aria-label="دانلود مستقیم اپلیکیشن اندروید فیکس نوا (فایل APK)"
-          className="glass-pill group mt-1 inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium text-[#D6D6DF] transition-colors hover:border-[#FFA069]/40 hover:text-[#FFB082]"
-        >
-          <DownloadIcon className="h-3.5 w-3.5 text-[#FFA069]" />
-          <span>دانلود اپلیکیشن اندروید</span>
-          <span dir="ltr" className="font-latin text-[10px] text-[#9E9EA8]">
-            (APK)
-          </span>
-        </a>
+        <div className="mt-1 flex flex-col items-center gap-1.5">
+          <a
+            href={SITE_CONFIG.androidApkUrl}
+            download="fixnova.apk"
+            aria-label="دانلود مستقیم اپلیکیشن اندروید فیکس نوا (فایل APK)"
+            className="glass-pill group inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium text-[#D6D6DF] transition-colors hover:border-[#FFA069]/40 hover:text-[#FFB082]"
+          >
+            <DownloadIcon className="h-3.5 w-3.5 text-[#FFA069]" />
+            <span>دانلود اپلیکیشن اندروید</span>
+            <span dir="ltr" className="font-latin text-[10px] text-[#9E9EA8]">
+              (APK)
+            </span>
+          </a>
+          <p className="max-w-md text-center text-[11px] leading-5 text-[#7E7E8A]">
+            در صورت نمایش پیام تأیید اندروید هنگام نصب مستقیم، روی «جزئیات بیشتر (More details)» و سپس «نصب به هر حال (Install anyway)» بزنید.
+          </p>
+        </div>
       )}
     </div>
   );
