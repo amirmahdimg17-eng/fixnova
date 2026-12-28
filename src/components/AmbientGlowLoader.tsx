@@ -1,10 +1,6 @@
 "use client";
 
-import dynamic from "next/dynamic";
-
-const AmbientGlow = dynamic(() => import("./AmbientGlow"), {
-  ssr: false,
-});
+import AmbientGlow from "./AmbientGlow";
 
 export function AmbientGlowLoader() {
   return <AmbientGlow />;

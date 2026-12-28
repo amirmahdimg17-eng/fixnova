@@ -4,8 +4,8 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
-    "build:mobile": "cross-env CAPACITOR_BUILD=true next build",
+    "build": "next build --webpack",
+    "build:mobile": "cross-env CAPACITOR_BUILD=true next build --webpack",
     "cap:sync": "npx cap sync android",
     "android:build": "npm run build:mobile && npx cap sync android",
     "start": "next start",
@@ -26,6 +26,7 @@
   },
   "devDependencies": {
     "@capacitor/cli": "^9.2.1",
+    "@tailwindcss/postcss": "^4.3.3",
     "@tailwindcss/turbopack": "4.3.3",
     "@types/node": "^20",
     "@types/react": "^19",

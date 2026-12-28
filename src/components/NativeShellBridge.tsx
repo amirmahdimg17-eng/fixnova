@@ -10,6 +10,8 @@ import { BASE_PATH } from "@/lib/paths";
  */
 export function NativeShellBridge() {
   useEffect(() => {
+    if (process.env.NEXT_PUBLIC_IS_CAPACITOR !== "true") return;
+
     let disposed = false;
     let removeBackListener: (() => void) | null = null;
 

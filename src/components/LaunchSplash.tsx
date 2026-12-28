@@ -21,7 +21,7 @@ export function LaunchSplash() {
   );
 
   useEffect(() => {
-    if (!IS_CAPACITOR_BUILD) return;
+    if (process.env.NEXT_PUBLIC_IS_CAPACITOR !== "true") return;
 
     let cancelled = false;
     let enterTimer: number | null = null;

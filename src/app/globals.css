@@ -14,8 +14,8 @@
   --color-glass-border: rgba(255, 255, 255, 0.08);
   --color-glass-border-strong: rgba(255, 255, 255, 0.14);
 
-  --font-sans: var(--font-vazirmatn), var(--font-plus-jakarta-sans), system-ui, -apple-system, sans-serif;
-  --font-latin: var(--font-plus-jakarta-sans), var(--font-vazirmatn), system-ui, sans-serif;
+  --font-sans: var(--font-vazirmatn), system-ui, -apple-system, sans-serif;
+  --font-latin: var(--font-vazirmatn), system-ui, -apple-system, sans-serif;
 }
 
 :root {
@@ -43,7 +43,7 @@ html {
 body {
   background-color: var(--bg-canvas);
   color: var(--text-primary);
-  font-family: var(--font-vazirmatn), var(--font-plus-jakarta-sans), system-ui, sans-serif;
+  font-family: var(--font-vazirmatn), system-ui, -apple-system, sans-serif;
   min-height: 100svh;
   overflow-x: clip;
   overscroll-behavior: none;
@@ -213,7 +213,7 @@ html[data-splash-done="1"] #fixnova-launch-splash {
 }
 
 .font-latin {
-  font-family: var(--font-plus-jakarta-sans), var(--font-vazirmatn), system-ui, sans-serif;
+  font-family: var(--font-vazirmatn), system-ui, -apple-system, sans-serif;
 }
 
 /* Liquid dark glassmorphism primitives — compositor-safe, never animate backdrop-filter */

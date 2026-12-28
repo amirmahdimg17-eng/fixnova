@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Plus_Jakarta_Sans, Vazirmatn } from "next/font/google";
+import { Vazirmatn } from "next/font/google";
 import "./globals.css";
 import { MotionProvider } from "@/components/MotionProvider";
 import { AmbientGlowLoader } from "@/components/AmbientGlowLoader";
@@ -10,19 +10,13 @@ import { NativeShellBridge } from "@/components/NativeShellBridge";
 import { SITE_CONFIG } from "@/data/site";
 import { IS_CAPACITOR_BUILD } from "@/lib/paths";
 
+// Single variable font covering both Persian/Arabic and clean geometric Latin glyphs
+// (eliminates 4 extra .woff2 font requests from Plus Jakarta Sans on restricted networks).
 const vazirmatn = Vazirmatn({
   subsets: ["arabic"],
   weight: ["400", "600", "700"],
   display: "swap",
   variable: "--font-vazirmatn",
-  preload: true,
-});
-
-const plusJakartaSans = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "600", "700"],
-  display: "swap",
-  variable: "--font-plus-jakarta-sans",
   preload: true,
 });
 
@@ -114,7 +108,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html
       lang="fa"
       dir="rtl"
-      className={`${vazirmatn.variable} ${plusJakartaSans.variable} h-full`}
+      className={`${vazirmatn.variable} h-full`}
     >
       <head>
         <meta httpEquiv="Content-Security-Policy" content={CSP_POLICY} />

@@ -29,15 +29,17 @@ function WifiOffIcon({ className = "h-10 w-10" }: { className?: string }) {
 async function probeConnectivity(): Promise<boolean> {
   if (typeof window === "undefined") return true;
 
-  try {
-    const { Network } = await import("@capacitor/network");
-    const status = await Network.getStatus();
-    if (!status.connected) return false;
-    return true;
-  } catch {
-    // Fallback to browser online status when plugin unavailable
-    return navigator.onLine;
+  if (process.env.NEXT_PUBLIC_IS_CAPACITOR === "true") {
+    try {
+      const { Network } = await import("@capacitor/network");
+      const status = await Network.getStatus();
+      return Boolean(status.connected);
+    } catch {
+      return navigator.onLine;
+    }
   }
+
+  return navigator.onLine;
 }
 
 /**
@@ -54,37 +56,42 @@ export function OfflineGuard() {
     let removeListener: (() => void) | null = null;
 
     const init = async () => {
-      try {
-        const connected = await probeConnectivity();
-        if (!disposed) setIsOffline(!connected);
+      if (process.env.NEXT_PUBLIC_IS_CAPACITOR === "true") {
+        try {
+          const connected = await probeConnectivity();
+          if (!disposed) setIsOffline(!connected);
 
-        const { Network } = await import("@capacitor/network");
-        const handle = await Network.addListener("networkStatusChange", (status) => {
-          if (!disposed) {
-            setIsOffline(!status.connected);
-            if (status.connected) {
-              setIsRetrying(false);
+          const { Network } = await import("@capacitor/network");
+          const handle = await Network.addListener("networkStatusChange", (status) => {
+            if (!disposed) {
+              setIsOffline(!status.connected);
+              if (status.connected) {
+                setIsRetrying(false);
+              }
             }
-          }
-        });
-        removeListener = () => {
-          handle.remove().catch(() => {});
-        };
-      } catch {
-        // Fallback listeners for standard web browsers
-        const onOnline = () => {
-          if (!disposed) setIsOffline(false);
-        };
-        const onOffline = () => {
-          if (!disposed) setIsOffline(true);
-        };
-        window.addEventListener("online", onOnline);
-        window.addEventListener("offline", onOffline);
-        removeListener = () => {
-          window.removeEventListener("online", onOnline);
-          window.removeEventListener("offline", onOffline);
-        };
+          });
+          removeListener = () => {
+            handle.remove().catch(() => {});
+          };
+          return;
+        } catch {
+          // Fall through to browser listeners
+        }
       }
+
+      if (!disposed) setIsOffline(!navigator.onLine);
+      const onOnline = () => {
+        if (!disposed) setIsOffline(false);
+      };
+      const onOffline = () => {
+        if (!disposed) setIsOffline(true);
+      };
+      window.addEventListener("online", onOnline);
+      window.addEventListener("offline", onOffline);
+      removeListener = () => {
+        window.removeEventListener("online", onOnline);
+        window.removeEventListener("offline", onOffline);
+      };
     };
 
     init();
