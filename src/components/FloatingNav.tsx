@@ -235,6 +235,7 @@ export function FloatingNav() {
 
         {NAV_ITEMS.map((item) => {
           const isHighlighted = targetSection === item.id;
+          const showStaticPill = !indicator.visible && isHighlighted;
           return (
             <a
               key={item.id}
@@ -249,18 +250,34 @@ export function FloatingNav() {
               className={`group relative z-10 flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-xs font-medium transition-colors duration-200 sm:px-3.5 sm:text-[13px] ${
                 isHighlighted
                   ? "text-[#F4F3F1]"
-                  : "text-[#9E9EA8] hover:text-[#F4F3F1]"
+                  : "text-[#9E9EA8] hover:bg-white/[0.06] hover:text-[#F4F3F1]"
+              } ${
+                showStaticPill
+                  ? "border border-white/15 bg-white/[0.08] shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]"
+                  : ""
               }`}
               aria-current={activeSection === item.id ? "true" : undefined}
             >
+              {showStaticPill && (
+                <>
+                  <span
+                    aria-hidden="true"
+                    className="led-cone pointer-events-none absolute inset-x-0 top-0 h-full rounded-full"
+                  />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-1/2 top-0 h-[2.5px] w-7 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FFA069] shadow-[0_0_8px_2px_rgba(255,160,105,0.75)]"
+                  />
+                </>
+              )}
               <span
-                className={`icon-tactile transition-colors duration-200 ${
+                className={`icon-tactile relative z-10 transition-colors duration-200 ${
                   isHighlighted ? "text-[#FFA069]" : "text-[#9E9EA8] group-hover:text-[#FFB082]"
                 }`}
               >
                 <NavIcon id={item.id} />
               </span>
-              <span className="hidden sm:inline">{item.label}</span>
+              <span className="relative z-10 hidden sm:inline">{item.label}</span>
               <span className="sr-only sm:hidden">{item.label}</span>
             </a>
           );
