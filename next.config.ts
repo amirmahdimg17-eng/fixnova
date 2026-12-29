@@ -23,8 +23,6 @@ const nextConfig: NextConfig = {
     unoptimized: true,
   },
   webpack: (config, { isServer, dev, webpack }) => {
-    // Drastically reduce concurrent HTTP requests on restricted networks (no VPN)
-    // by consolidating client JS into minimal bundles instead of 25+ small chunks.
     if (!isServer && !dev) {
       // Strip @capacitor/* imports completely on web builds so zero dead plugin chunks are emitted.
       if (!isCapacitor) {
@@ -35,11 +33,13 @@ const nextConfig: NextConfig = {
         );
       }
 
+      // Consolidate initial JS into one lean bundle while allowing truly lazy
+      // interactive modules (fixnovabot drawer, messenger modal) to load on demand.
       config.optimization.splitChunks = {
         chunks: "all",
-        minSize: 0,
+        minSize: 20000,
         maxInitialRequests: 2,
-        maxAsyncRequests: 2,
+        maxAsyncRequests: 3,
         cacheGroups: {
           default: false,
           defaultVendors: false,
@@ -52,8 +52,7 @@ const nextConfig: NextConfig = {
           },
           appBundle: {
             name: "app-bundle",
-            chunks: (chunk: { name?: string }) =>
-              chunk.name !== "polyfills" && chunk.name !== "webpack",
+            chunks: "initial",
             test: (module: { type?: string }) =>
               module.type !== "css/mini-extract",
             enforce: true,

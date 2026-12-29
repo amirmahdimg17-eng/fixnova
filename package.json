@@ -11,6 +11,13 @@
     "start": "next start",
     "lint": "eslint"
   },
+  "browserslist": [
+    "chrome >= 111",
+    "edge >= 111",
+    "firefox >= 111",
+    "safari >= 16.4",
+    "ios_saf >= 16.4"
+  ],
   "dependencies": {
     "@capacitor/android": "^9.2.1",
     "@capacitor/app": "^9.0.3",
@@ -19,7 +26,6 @@
     "@capacitor/network": "^9.0.3",
     "@capacitor/splash-screen": "^9.0.3",
     "@capacitor/status-bar": "^9.0.3",
-    "framer-motion": "^15.0.3",
     "next": "16.5.3",
     "react": "19.3.1",
     "react-dom": "19.3.1"

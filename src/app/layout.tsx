@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Vazirmatn } from "next/font/google";
 import "./globals.css";
-import { MotionProvider } from "@/components/MotionProvider";
 import { AmbientGlowLoader } from "@/components/AmbientGlowLoader";
 import { FixNovaBotLoader } from "@/components/FixNovaBotLoader";
 import { LaunchSplash } from "@/components/LaunchSplash";
@@ -16,6 +15,7 @@ const vazirmatn = Vazirmatn({
   subsets: ["arabic"],
   weight: ["400", "600", "700"],
   display: "swap",
+  adjustFontFallback: true,
   variable: "--font-vazirmatn",
   preload: true,
 });
@@ -24,8 +24,6 @@ export const viewport: Viewport = {
   themeColor: "#121216",
   width: "device-width",
   initialScale: 1,
-  maximumScale: 1,
-  userScalable: false,
   viewportFit: "cover",
 };
 
@@ -142,12 +140,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         {/* Strictly isolated fixed ambient background glow canvas */}
         <div aria-hidden="true" className="bg-ambient-canvas" />
         <AmbientGlowLoader />
-        <MotionProvider>
-          <div className="safe-area-root relative z-10 flex min-h-svh flex-col">
-            {children}
-          </div>
-          <FixNovaBotLoader />
-        </MotionProvider>
+        <div className="safe-area-root relative z-10 flex min-h-svh flex-col">
+          {children}
+        </div>
+        <FixNovaBotLoader />
       </body>
     </html>
   );

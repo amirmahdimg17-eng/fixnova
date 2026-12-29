@@ -278,7 +278,7 @@ export function FloatingNav({ initialActive }: FloatingNavProps = {}) {
                   onFocus={() => setHoveredSection(item.id)}
                   onBlur={() => setHoveredSection(null)}
                   onClick={(e) => handleLinkClick(e, item.id)}
-                  className={`group relative z-10 flex items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-2 text-xs font-medium transition-colors duration-200 sm:px-3 sm:text-[13px] ${
+                  className={`group relative z-10 flex min-h-[36px] min-w-[33px] items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-1.5 py-2 text-xs font-medium transition-colors duration-200 sm:min-w-0 sm:px-3 sm:text-[13px] ${
                     isHighlighted
                       ? "text-[#F4F3F1]"
                       : "text-[#9E9EA8] hover:bg-white/[0.06] hover:text-[#F4F3F1]"
@@ -287,6 +287,7 @@ export function FloatingNav({ initialActive }: FloatingNavProps = {}) {
                       ? "border border-white/15 bg-white/[0.08] shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]"
                       : ""
                   }`}
+                  aria-label={item.label}
                   aria-current={activeSection === item.id ? "page" : undefined}
                 >
                   {showStaticPill && (
