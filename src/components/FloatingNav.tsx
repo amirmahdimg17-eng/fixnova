@@ -2,11 +2,13 @@
 
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { NAV_ITEMS } from "@/data/site";
+import { withBasePath } from "@/lib/paths";
 import {
   ClipboardIcon,
   HelpCircleIcon,
   HomeIcon,
   MapPinIcon,
+  NewspaperIcon,
   TvIcon,
   WrenchIcon,
 } from "./icons";
@@ -25,6 +27,8 @@ function NavIcon({ id }: { id: (typeof NAV_ITEMS)[number]["id"] }) {
       return <MapPinIcon className="h-4 w-4 shrink-0" />;
     case "faq":
       return <HelpCircleIcon className="h-4 w-4 shrink-0" />;
+    case "news":
+      return <NewspaperIcon className="h-4 w-4 shrink-0" />;
   }
 }
 
@@ -54,14 +58,22 @@ const INITIAL_METRICS: IndicatorMetrics = {
   ready: false,
 };
 
+interface FloatingNavProps {
+  /** Override active nav item for multi-page routes (e.g. "news" on /news/). */
+  initialActive?: (typeof NAV_ITEMS)[number]["id"];
+}
+
 /**
  * Floating liquid glass dock with:
- * - Deterministic rAF-throttled scroll spy (hard top-of-page override <= 140px,
- *   mid-page reading line <= 180px, bottom-of-page guard).
+ * - Deterministic rAF-throttled scroll spy on the homepage.
  * - Single persistent GPU-gliding glass bubble + top Pastel Orange LED indicator strip.
+ * - Static CSS fallback pill/LED rendered pre-hydration for zero-JS resilience.
  */
-export function FloatingNav() {
-  const [activeSection, setActiveSection] = useState<string>("home");
+export function FloatingNav({ initialActive }: FloatingNavProps = {}) {
+  const isExternalSectionRoute = initialActive === "news";
+  const [activeSection, setActiveSection] = useState<string>(
+    initialActive ?? "home"
+  );
   const [hoveredSection, setHoveredSection] = useState<string | null>(null);
   const [indicator, setIndicator] = useState<IndicatorMetrics>(INITIAL_METRICS);
 
@@ -69,6 +81,18 @@ export function FloatingNav() {
   const itemRefs = useRef<Record<string, HTMLAnchorElement | null>>({});
 
   const targetSection = hoveredSection ?? activeSection;
+
+  const resolveHref = (item: (typeof NAV_ITEMS)[number]): string => {
+    if (item.id === "news") {
+      return withBasePath("/news/");
+    }
+    if (isExternalSectionRoute) {
+      return item.id === "home"
+        ? withBasePath("/")
+        : `${withBasePath("/")}${item.href}`;
+    }
+    return item.href;
+  };
 
   const measureIndicator = useCallback((targetId: string, instant = false) => {
     const dock = dockRef.current;
@@ -104,19 +128,19 @@ export function FloatingNav() {
     }
   }, []);
 
-  // Deterministic scroll spy using a single rAF-throttled passive scroll listener.
+  // Deterministic scroll spy (only on homepage where sections live in the DOM).
   useEffect(() => {
+    if (isExternalSectionRoute) return;
+
     let rafId: number | null = null;
 
     const computeActiveSection = (): string => {
       const scrollY = window.scrollY;
 
-      // 1. Hard top-of-page override (highest priority)
       if (scrollY <= 140) {
         return "home";
       }
 
-      // 2. Bottom-of-page guard
       if (
         window.innerHeight + scrollY >=
         document.documentElement.scrollHeight - 24
@@ -124,7 +148,6 @@ export function FloatingNav() {
         return ORDERED_SECTIONS[ORDERED_SECTIONS.length - 1].id;
       }
 
-      // 3. Mid-page reading line (last section whose top <= 180px)
       let current = "home";
       for (const section of ORDERED_SECTIONS) {
         const el = document.getElementById(section.domId);
@@ -148,7 +171,6 @@ export function FloatingNav() {
       }
     };
 
-    // Initial sync on mount
     syncActive();
 
     window.addEventListener("scroll", onScrollOrResize, { passive: true });
@@ -161,14 +183,12 @@ export function FloatingNav() {
       window.removeEventListener("scroll", onScrollOrResize);
       window.removeEventListener("resize", onScrollOrResize);
     };
-  }, []);
+  }, [isExternalSectionRoute]);
 
-  // Measure initially without sliding from x=0, then smoothly glide on every target change.
   useLayoutEffect(() => {
     measureIndicator(targetSection, !indicator.visible);
   }, [targetSection, indicator.visible, measureIndicator]);
 
-  // Re-measure on window/dock resize and font load so bubble stays pixel-exact in RTL.
   useEffect(() => {
     const dock = dockRef.current;
     if (!dock) return;
@@ -196,6 +216,8 @@ export function FloatingNav() {
     e: React.MouseEvent<HTMLAnchorElement>,
     id: (typeof NAV_ITEMS)[number]["id"]
   ) => {
+    if (id === "news") return;
+    if (isExternalSectionRoute) return;
     setActiveSection(id);
     if (id === "home") {
       e.preventDefault();
@@ -212,13 +234,13 @@ export function FloatingNav() {
     >
       <div
         ref={dockRef}
-        className="glass-dock relative flex items-center gap-0.5 rounded-full p-1.5 sm:gap-1 overflow-x-auto"
+        className="glass-dock relative flex items-center gap-0.5 rounded-full p-1.5 overflow-x-auto"
         style={{ scrollbarWidth: "none" }}
       >
         {/* Single persistent liquid glass bubble + top Pastel Orange LED indicator */}
         <span
           aria-hidden="true"
-          className={`nav-glide-bubble pointer-events-none absolute bottom-1.5 left-0 top-1.5 rounded-full border border-white/15 bg-white/[0.08] shadow-[inset_0_1px_0_rgba(255,255,255,0.16)] ${
+          className={`nav-glide-bubble pointer-events-none absolute bottom-1.5 left-0 top-1.5 rounded-full ${
             indicator.ready ? "nav-glide-bubble-animated" : ""
           }`}
           style={{
@@ -227,9 +249,7 @@ export function FloatingNav() {
             opacity: indicator.visible ? 1 : 0,
           }}
         >
-          {/* Conical downward pastel-orange glow cast onto active/hovered icon */}
           <span className="led-cone absolute inset-x-0 top-0 h-full rounded-full" />
-          {/* Miniature Pastel Orange LED strip mounted on top edge */}
           <span className="absolute left-1/2 top-0 h-[2.5px] w-7 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FFA069] shadow-[0_0_8px_2px_rgba(255,160,105,0.75)]" />
         </span>
 
@@ -242,12 +262,12 @@ export function FloatingNav() {
               ref={(el) => {
                 itemRefs.current[item.id] = el;
               }}
-              href={item.href}
+              href={resolveHref(item)}
               onMouseEnter={() => setHoveredSection(item.id)}
               onFocus={() => setHoveredSection(item.id)}
               onBlur={() => setHoveredSection(null)}
               onClick={(e) => handleLinkClick(e, item.id)}
-              className={`group relative z-10 flex items-center gap-1.5 whitespace-nowrap rounded-full px-3 py-2 text-xs font-medium transition-colors duration-200 sm:px-3.5 sm:text-[13px] ${
+              className={`group relative z-10 flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-2 text-xs font-medium transition-colors duration-200 sm:px-3 sm:text-[13px] ${
                 isHighlighted
                   ? "text-[#F4F3F1]"
                   : "text-[#9E9EA8] hover:bg-white/[0.06] hover:text-[#F4F3F1]"
@@ -256,7 +276,7 @@ export function FloatingNav() {
                   ? "border border-white/15 bg-white/[0.08] shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]"
                   : ""
               }`}
-              aria-current={activeSection === item.id ? "true" : undefined}
+              aria-current={activeSection === item.id ? "page" : undefined}
             >
               {showStaticPill && (
                 <>

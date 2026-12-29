@@ -7,6 +7,7 @@ import { FixNovaBotLoader } from "@/components/FixNovaBotLoader";
 import { LaunchSplash } from "@/components/LaunchSplash";
 import { OfflineGuard } from "@/components/OfflineGuard";
 import { NativeShellBridge } from "@/components/NativeShellBridge";
+import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 import { SITE_CONFIG } from "@/data/site";
 import { IS_CAPACITOR_BUILD } from "@/lib/paths";
 
@@ -103,15 +104,22 @@ const CSP_POLICY = [
   "form-action 'self'",
 ].join("; ");
 
+const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem("fixnova-theme");var t=(s==="light"||s==="dark")?s:(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="dark";}})();`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="fa"
       dir="rtl"
+      suppressHydrationWarning
       className={`${vazirmatn.variable} h-full`}
     >
       <head>
         <meta httpEquiv="Content-Security-Policy" content={CSP_POLICY} />
+        <script
+          // Synchronous pre-paint theme init to follow OS preference / localStorage with zero FOUC
+          dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }}
+        />
         {IS_CAPACITOR_BUILD && (
           <script
             // Synchronous pre-paint check so repeat in-session page loads never flash splash
@@ -132,6 +140,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <LaunchSplash />
         <NativeShellBridge />
         <OfflineGuard />
+        <ThemeSwitcher />
         {/* Strictly isolated fixed ambient background glow canvas */}
         <div aria-hidden="true" className="bg-ambient-canvas" />
         <AmbientGlowLoader />

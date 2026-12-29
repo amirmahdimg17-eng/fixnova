@@ -77,7 +77,7 @@ export function FaultsSection() {
           amount={0.14}
           className="sm:col-span-2 lg:col-span-2"
         >
-          <div className="glass-panel relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-[#FFA069]/22 bg-[linear-gradient(145deg,rgba(255,160,105,0.06),rgba(255,255,255,0.025))] p-6 sm:p-7">
+          <div className="glass-panel relative flex h-full flex-col justify-between overflow-hidden rounded-3xl border border-[#FFA069]/22 bg-[linear-gradient(145deg,rgba(255,160,105,0.08),rgba(255,255,255,0.025))] p-6 sm:p-7">
             <div className="flex items-start gap-4">
               <span className="icon-tactile flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-[#FFA069]/30 bg-[#FFA069]/12 text-[#FFA069]">
                 <ShieldBanIcon className="h-6 w-6" />

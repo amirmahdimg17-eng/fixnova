@@ -18,15 +18,106 @@
   --font-latin: var(--font-vazirmatn), system-ui, -apple-system, sans-serif;
 }
 
-:root {
+/* ============================================================
+   SEMANTIC THEME CUSTOM PROPERTIES (DARK & PASTEL LIGHT MODE)
+   ============================================================ */
+:root,
+[data-theme="dark"] {
   color-scheme: dark;
+  --bg-base: #121216;
   --bg-canvas: #121216;
   --bg-elevated: #17171c;
+  --bg-footer: rgba(15, 15, 19, 0.8);
+  --bg-surface-solid: rgba(22, 22, 28, 0.95);
+  --bg-input: rgba(255, 255, 255, 0.035);
+  --bg-input-focus: rgba(255, 255, 255, 0.055);
+  --bg-pill: rgba(255, 255, 255, 0.045);
+
+  --glass-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.025) 100%);
+  --glass-card-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.052) 0%, rgba(255, 255, 255, 0.02) 100%);
+  --glass-card-bg-hover: linear-gradient(160deg, rgba(255, 255, 255, 0.072) 0%, rgba(255, 160, 105, 0.028) 100%);
+  --glass-dock-bg: linear-gradient(180deg, rgba(26, 26, 32, 0.72) 0%, rgba(18, 18, 22, 0.82) 100%);
+  --glass-border: rgba(255, 255, 255, 0.08);
+  --glass-border-strong: rgba(255, 255, 255, 0.11);
+  --glass-border-input: rgba(255, 255, 255, 0.1);
+  --glass-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.09), 0 18px 40px -24px rgba(0, 0, 0, 0.65);
+  --glass-card-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08), 0 12px 32px -20px rgba(0, 0, 0, 0.6);
+  --glass-dock-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.11), 0 20px 50px -18px rgba(0, 0, 0, 0.75);
+
+  --text-primary: #f4f3f1;
+  --text-secondary: #9e9ea8;
+  --text-muted: #7e7e8a;
+  --text-placeholder: #7c7c88;
+  --text-accent: #ffa069;
+  --text-accent-soft: #ffb082;
+
   --accent-orange: #ffa069;
   --accent-orange-soft: #ffb082;
   --accent-orange-glow: rgba(255, 160, 105, 0.24);
-  --text-primary: #f4f3f1;
-  --text-secondary: #9e9ea8;
+  --accent-orange-surface: rgba(255, 160, 105, 0.1);
+  --accent-orange-border: rgba(255, 160, 105, 0.28);
+
+  --ambient-bg-image:
+    radial-gradient(60rem 36rem at 50% -10%, rgba(255, 160, 105, 0.085), transparent 65%),
+    radial-gradient(40rem 28rem at 85% 28%, rgba(255, 176, 130, 0.035), transparent 70%),
+    radial-gradient(38rem 26rem at 12% 62%, rgba(255, 160, 105, 0.03), transparent 70%);
+
+  --scrollbar-track: #121216;
+  --scrollbar-thumb: rgba(255, 255, 255, 0.14);
+  --scrollbar-thumb-hover: rgba(255, 160, 105, 0.4);
+  --overlay-backdrop: rgba(10, 10, 14, 0.72);
+  --nav-bubble-bg: rgba(255, 255, 255, 0.08);
+  --nav-bubble-border: rgba(255, 255, 255, 0.15);
+  --nav-bubble-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+
+[data-theme="light"] {
+  color-scheme: light;
+  --bg-base: #f6f6f4;
+  --bg-canvas: #f6f6f4;
+  --bg-elevated: #ffffff;
+  --bg-footer: rgba(242, 241, 237, 0.85);
+  --bg-surface-solid: rgba(255, 255, 255, 0.88);
+  --bg-input: rgba(255, 255, 255, 0.72);
+  --bg-input-focus: rgba(255, 255, 255, 0.94);
+  --bg-pill: rgba(255, 255, 255, 0.72);
+
+  --glass-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.78) 0%, rgba(255, 255, 255, 0.56) 100%);
+  --glass-card-bg: linear-gradient(160deg, rgba(255, 255, 255, 0.82) 0%, rgba(255, 255, 255, 0.62) 100%);
+  --glass-card-bg-hover: linear-gradient(160deg, rgba(255, 255, 255, 0.94) 0%, rgba(255, 160, 105, 0.09) 100%);
+  --glass-dock-bg: linear-gradient(180deg, rgba(255, 255, 255, 0.84) 0%, rgba(248, 247, 244, 0.76) 100%);
+  --glass-border: rgba(15, 23, 42, 0.085);
+  --glass-border-strong: rgba(15, 23, 42, 0.12);
+  --glass-border-input: rgba(15, 23, 42, 0.13);
+  --glass-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.92), 0 18px 40px -24px rgba(15, 23, 42, 0.14);
+  --glass-card-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.9), 0 12px 28px -20px rgba(15, 23, 42, 0.12);
+  --glass-dock-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.95), 0 18px 42px -18px rgba(15, 23, 42, 0.18);
+
+  --text-primary: #1a1a1f;
+  --text-secondary: #4a4c57;
+  --text-muted: #5d606c;
+  --text-placeholder: #737682;
+  --text-accent: #c9581a;
+  --text-accent-soft: #b84d14;
+
+  --accent-orange: #ffa069;
+  --accent-orange-soft: #ffb082;
+  --accent-orange-glow: rgba(255, 160, 105, 0.3);
+  --accent-orange-surface: rgba(255, 160, 105, 0.16);
+  --accent-orange-border: rgba(226, 114, 53, 0.32);
+
+  --ambient-bg-image:
+    radial-gradient(60rem 36rem at 50% -8%, rgba(255, 160, 105, 0.18), transparent 65%),
+    radial-gradient(40rem 28rem at 85% 30%, rgba(255, 186, 145, 0.12), transparent 70%),
+    radial-gradient(38rem 26rem at 12% 62%, rgba(255, 160, 105, 0.1), transparent 70%);
+
+  --scrollbar-track: #f1f0ec;
+  --scrollbar-thumb: rgba(15, 23, 42, 0.18);
+  --scrollbar-thumb-hover: rgba(226, 114, 53, 0.45);
+  --overlay-backdrop: rgba(24, 24, 30, 0.35);
+  --nav-bubble-bg: rgba(255, 160, 105, 0.16);
+  --nav-bubble-border: rgba(226, 114, 53, 0.3);
+  --nav-bubble-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 4px 12px -4px rgba(226, 114, 53, 0.22);
 }
 
 html {
@@ -38,6 +129,7 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   -webkit-tap-highlight-color: transparent;
+  transition: background-color 280ms ease, color 220ms ease;
 }
 
 body {
@@ -48,6 +140,7 @@ body {
   overflow-x: clip;
   overscroll-behavior: none;
   text-rendering: optimizeLegibility;
+  transition: background-color 280ms ease, color 220ms ease;
 }
 
 /* Native app touch & selection polish — keep form inputs selectable */
@@ -187,8 +280,7 @@ html[data-splash-done="1"] #fixnova-launch-splash {
   animation: offline-shake-kf 360ms cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
 }
 
-/* Strictly isolated viewport-fixed ambient background glow layer.
-   Prevents expanding FAQ items / document height changes from triggering full-page repaints. */
+/* Strictly isolated viewport-fixed ambient background glow layer. */
 .bg-ambient-canvas {
   position: fixed;
   inset: 0;
@@ -196,10 +288,8 @@ html[data-splash-done="1"] #fixnova-launch-splash {
   z-index: 0;
   contain: strict;
   transform: translateZ(0);
-  background-image:
-    radial-gradient(60rem 36rem at 50% -10%, rgba(255, 160, 105, 0.085), transparent 65%),
-    radial-gradient(40rem 28rem at 85% 28%, rgba(255, 176, 130, 0.035), transparent 70%),
-    radial-gradient(38rem 26rem at 12% 62%, rgba(255, 160, 105, 0.03), transparent 70%);
+  background-image: var(--ambient-bg-image);
+  transition: opacity 280ms ease;
 }
 
 /* Strictly isolated fixed layer wrapper for pointer glow orb */
@@ -216,75 +306,55 @@ html[data-splash-done="1"] #fixnova-launch-splash {
   font-family: var(--font-vazirmatn), system-ui, -apple-system, sans-serif;
 }
 
-/* Liquid dark glassmorphism primitives — compositor-safe, never animate backdrop-filter */
+/* Liquid glassmorphism primitives — compositor-safe, never animate backdrop-filter */
 .glass-panel {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.055) 0%,
-    rgba(255, 255, 255, 0.025) 100%
-  );
+  background: var(--glass-bg);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.09),
-    0 18px 40px -24px rgba(0, 0, 0, 0.65);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  transition: border-color 240ms ease, background-color 240ms ease, color 220ms ease;
 }
 
 .glass-card {
-  background: linear-gradient(
-    160deg,
-    rgba(255, 255, 255, 0.052) 0%,
-    rgba(255, 255, 255, 0.02) 100%
-  );
+  background: var(--glass-card-bg);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.08),
-    0 12px 32px -20px rgba(0, 0, 0, 0.6);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-card-shadow);
   transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1), opacity 280ms ease, border-color 280ms ease, background-color 280ms ease;
 }
 
 .glass-card:hover {
-  border-color: rgba(255, 160, 105, 0.24);
-  background: linear-gradient(
-    160deg,
-    rgba(255, 255, 255, 0.072) 0%,
-    rgba(255, 160, 105, 0.028) 100%
-  );
+  border-color: rgba(255, 160, 105, 0.42);
+  background: var(--glass-card-bg-hover);
 }
 
 .glass-dock {
-  background: linear-gradient(
-    180deg,
-    rgba(26, 26, 32, 0.72) 0%,
-    rgba(18, 18, 22, 0.82) 100%
-  );
+  background: var(--glass-dock-bg);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.11),
-    0 20px 50px -18px rgba(0, 0, 0, 0.75);
+  border: 1px solid var(--glass-border-strong);
+  box-shadow: var(--glass-dock-shadow);
+  transition: border-color 240ms ease, background-color 240ms ease;
 }
 
 .glass-input {
-  background: rgba(255, 255, 255, 0.035);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: #f4f3f1;
-  transition: border-color 220ms ease, background-color 220ms ease, box-shadow 220ms ease;
+  background: var(--bg-input);
+  border: 1px solid var(--glass-border-input);
+  color: var(--text-primary);
+  transition: border-color 220ms ease, background-color 220ms ease, box-shadow 220ms ease, color 220ms ease;
 }
 
 .glass-input::placeholder {
-  color: #7c7c88;
+  color: var(--text-placeholder);
 }
 
 .glass-input:focus {
   outline: none;
-  background: rgba(255, 255, 255, 0.055);
-  border-color: rgba(255, 160, 105, 0.65);
-  box-shadow: 0 0 0 3px rgba(255, 160, 105, 0.14), 0 0 24px -6px rgba(255, 160, 105, 0.25);
+  background: var(--bg-input-focus);
+  border-color: rgba(255, 160, 105, 0.72);
+  box-shadow: 0 0 0 3px rgba(255, 160, 105, 0.18), 0 0 24px -6px rgba(255, 160, 105, 0.25);
 }
 
 /* Never show the native browser resize grip on textareas */
@@ -293,9 +363,14 @@ textarea::-webkit-resizer {
 }
 
 .glass-pill {
-  background: rgba(255, 255, 255, 0.045);
-  border: 1px solid rgba(255, 255, 255, 0.09);
-  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.07);
+  background: var(--bg-pill);
+  border: 1px solid var(--glass-border-strong);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.08);
+  transition: border-color 220ms ease, background-color 220ms ease, color 220ms ease;
+}
+
+[data-theme="light"] .glass-pill {
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.9), 0 4px 14px -8px rgba(15, 23, 42, 0.12);
 }
 
 /* Top pastel-orange LED indicator cone for the sliding glass bubble */
@@ -305,6 +380,15 @@ textarea::-webkit-resizer {
     rgba(255, 160, 105, 0.42) 0%,
     rgba(255, 160, 105, 0.12) 48%,
     transparent 80%
+  );
+}
+
+[data-theme="light"] .led-cone {
+  background: radial-gradient(
+    ellipse 70% 100% at 50% 0%,
+    rgba(255, 160, 105, 0.36) 0%,
+    rgba(255, 160, 105, 0.1) 52%,
+    transparent 82%
   );
 }
 
@@ -365,7 +449,6 @@ textarea::-webkit-resizer {
   }
 }
 
-/* Icon micro-physics on hover via GPU transform only (no persistent will-change bloat) */
 .icon-tactile {
   display: inline-flex;
   align-items: center;
@@ -381,6 +464,9 @@ textarea::-webkit-resizer {
 
 /* Persistent top-nav gliding glass bubble (silky 60–120fps RTL travel) */
 .nav-glide-bubble {
+  background: var(--nav-bubble-bg);
+  border: 1px solid var(--nav-bubble-border);
+  box-shadow: var(--nav-bubble-shadow);
   will-change: transform, width, opacity;
 }
 
@@ -391,15 +477,26 @@ textarea::-webkit-resizer {
     opacity 250ms ease;
 }
 
-/* Zero-cost composited dark-glass FAQ item (NO backdrop-filter, NO nested blur, NO layout thrash) */
+/* Zero-cost composited FAQ item (NO backdrop-filter, NO nested blur, NO layout thrash) */
 .faq-item {
   contain: layout style;
+  background: var(--bg-surface-solid);
+  border: 1px solid var(--glass-border);
   box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.075);
-  transition: border-color 260ms cubic-bezier(0.25, 1, 0.5, 1);
+  transition: border-color 260ms cubic-bezier(0.25, 1, 0.5, 1), background-color 260ms ease;
+}
+
+[data-theme="dark"] .faq-item {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.055) 0%, rgba(255, 255, 255, 0.015) 100%);
+}
+
+[data-theme="light"] .faq-item {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.96) 0%, rgba(252, 251, 249, 0.92) 100%);
+  box-shadow: inset 0 1px 0 0 rgba(255, 255, 255, 0.95), 0 8px 24px -18px rgba(15, 23, 42, 0.14);
 }
 
 .faq-item[data-open="true"] {
-  border-color: rgba(255, 160, 105, 0.34);
+  border-color: rgba(255, 160, 105, 0.45);
 }
 
 /* Snappy zero-lag CSS Grid Row accordion transition */
@@ -451,37 +548,208 @@ textarea::-webkit-resizer {
   will-change: transform, opacity;
 }
 
+[data-theme="light"] .ambient-glow-orb {
+  background: radial-gradient(
+    circle at center,
+    rgba(255, 160, 105, 0.2) 0%,
+    rgba(255, 186, 145, 0.08) 38%,
+    transparent 70%
+  );
+}
+
 /* Hero wordmark subtle optical glow */
 .brand-orange-glow {
   text-shadow: 0 0 28px rgba(255, 160, 105, 0.34), 0 0 56px rgba(255, 160, 105, 0.16);
 }
 
+[data-theme="light"] .brand-orange-glow {
+  text-shadow: 0 2px 18px rgba(255, 160, 105, 0.32);
+}
+
+/* Draggable Moon-to-Sun Theme Switcher capsule */
+.theme-capsule {
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  background: var(--glass-dock-bg);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--glass-border-strong);
+  box-shadow: var(--glass-dock-shadow);
+}
+
 /* Focus visible ring for WCAG AA/AAA accessibility */
 :focus-visible {
-  outline: 2px solid rgba(255, 160, 105, 0.8);
+  outline: 2px solid rgba(255, 160, 105, 0.85);
   outline-offset: 2px;
 }
 
-/* Custom subtle dark scrollbar */
+/* Custom subtle theme-aware scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
 }
 ::-webkit-scrollbar-track {
-  background: #121216;
+  background: var(--scrollbar-track);
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.14);
+  background: var(--scrollbar-thumb);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 160, 105, 0.4);
+  background: var(--scrollbar-thumb-hover);
+}
+
+/* ============================================================
+   PASTEL LIGHT MODE TYPOGRAPHY & SURFACE PARITY (WCAG AA)
+   Maps existing dark-mode Tailwind utility classes cleanly without
+   altering a single pixel in [data-theme="dark"].
+   ============================================================ */
+[data-theme="light"] .bg-\[\#121216\],
+[data-theme="light"] .bg-\[\#0F0F13\]\/80 {
+  background-color: var(--bg-canvas);
+}
+
+[data-theme="light"] .bg-\[\#17171C\]\/88,
+[data-theme="light"] .bg-\[\#17171C\]\/90,
+[data-theme="light"] .bg-\[\#17171C\]\/92,
+[data-theme="light"] .bg-\[\#17171C\],
+[data-theme="light"] .bg-\[\#16161C\]\/90,
+[data-theme="light"] .bg-\[\#16161C\]\/95 {
+  background-color: rgba(255, 255, 255, 0.86);
+}
+
+[data-theme="light"] .bg-\[\#121216\]\/75,
+[data-theme="light"] .bg-\[\#121216\]\/94 {
+  background-color: rgba(246, 246, 244, 0.94);
+}
+
+[data-theme="light"] .bg-\[\#0F0F13\]\/85 {
+  background-color: rgba(241, 240, 236, 0.92);
+}
+
+[data-theme="light"] .bg-\[\#0A0A0E\]\/65,
+[data-theme="light"] .bg-\[\#0A0A0E\]\/75 {
+  background-color: var(--overlay-backdrop);
+}
+
+[data-theme="light"] select option {
+  background-color: #ffffff;
+  color: #1a1a1f;
+}
+
+/* Crisp dark charcoal typography on pastel off-white */
+[data-theme="light"] .text-\[\#F4F3F1\],
+[data-theme="light"] .text-\[\#F4F3F1\]\/95,
+[data-theme="light"] .text-\[\#F4F3F1\]\/90,
+[data-theme="light"] .text-\[\#E8E7E5\],
+[data-theme="light"] .text-\[\#E6E5E3\] {
+  color: #1a1a1f;
+}
+
+[data-theme="light"] .text-\[\#D6D6DF\],
+[data-theme="light"] .text-\[\#C9C9D2\],
+[data-theme="light"] .text-\[\#C8C8D2\],
+[data-theme="light"] .text-\[\#C4C4CD\],
+[data-theme="light"] .text-\[\#B8B8C4\],
+[data-theme="light"] .text-\[\#B8B8C2\],
+[data-theme="light"] .text-\[\#B6B6C2\] {
+  color: #363943;
+}
+
+[data-theme="light"] .text-\[\#A8A8B3\],
+[data-theme="light"] .text-\[\#A6A6B2\],
+[data-theme="light"] .text-\[\#9E9EA8\],
+[data-theme="light"] .text-\[\#8E8E99\] {
+  color: #4f525e;
+}
+
+[data-theme="light"] .text-\[\#7E7E8A\],
+[data-theme="light"] .text-\[\#73737E\] {
+  color: #5e616d;
+}
+
+/* Accessible warm orange text tones on light surfaces (preserves pastel-orange button fills) */
+[data-theme="light"] .text-\[\#FFB082\] {
+  color: #b84d14;
+}
+
+[data-theme="light"] .text-\[\#FFA069\],
+[data-theme="light"] .text-\[\#FFA069\]\/85,
+[data-theme="light"] .text-\[\#FFA069\]\/80 {
+  color: #c9581a;
+}
+
+[data-theme="light"] .group:hover .group-hover\:text-\[\#FFA069\],
+[data-theme="light"] .group:hover .group-hover\:text-\[\#FFB082\],
+[data-theme="light"] .hover\:text-\[\#FFA069\]:hover,
+[data-theme="light"] .hover\:text-\[\#FFB082\]:hover {
+  color: #b84d14;
+}
+
+[data-theme="light"] .hover\:text-\[\#F4F3F1\]:hover {
+  color: #111115;
+}
+
+/* Light-mode translucent glass surfaces & borders */
+[data-theme="light"] .border-white\/10,
+[data-theme="light"] .border-white\/12,
+[data-theme="light"] .border-white\/15,
+[data-theme="light"] .border-white\/\[0\.06\],
+[data-theme="light"] .border-white\/\[0\.07\],
+[data-theme="light"] .border-white\/\[0\.08\],
+[data-theme="light"] .border-white\/\[0\.12\] {
+  border-color: rgba(15, 23, 42, 0.1);
+}
+
+[data-theme="light"] .bg-white\/\[0\.03\],
+[data-theme="light"] .bg-white\/\[0\.035\],
+[data-theme="light"] .bg-white\/\[0\.04\],
+[data-theme="light"] .bg-white\/\[0\.045\],
+[data-theme="light"] .bg-white\/\[0\.05\],
+[data-theme="light"] .bg-white\/\[0\.08\] {
+  background-color: rgba(15, 23, 42, 0.045);
+}
+
+[data-theme="light"] .hover\:bg-white\/\[0\.06\]:hover,
+[data-theme="light"] .hover\:bg-white\/\[0\.08\]:hover {
+  background-color: rgba(15, 23, 42, 0.075);
+}
+
+/* Keep light-mode pastel orange filled buttons crisp dark text */
+[data-theme="light"] .bg-\[\#FFA069\] {
+  background-color: #ffa069;
+  color: #1a120d;
+}
+
+[data-theme="light"] .bg-\[\#FFA069\]\/\[0\.07\],
+[data-theme="light"] .bg-\[\#FFA069\]\/\[0\.08\],
+[data-theme="light"] .bg-\[\#FFA069\]\/10,
+[data-theme="light"] .bg-\[\#FFA069\]\/12,
+[data-theme="light"] .bg-\[\#FFA069\]\/14,
+[data-theme="light"] .bg-\[\#FFA069\]\/15,
+[data-theme="light"] .bg-\[\#FFA069\]\/18 {
+  background-color: rgba(255, 160, 105, 0.18);
+}
+
+[data-theme="light"] footer {
+  background: var(--bg-footer);
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+/* FixnovaMark framed emblem stays dark obsidian in both modes for iconic contrast */
+[data-theme="light"] .fixnova-mark-frame {
+  background-color: #16161c;
+  border-color: rgba(15, 23, 42, 0.16);
+  box-shadow: 0 12px 28px -12px rgba(255, 160, 105, 0.45), 0 4px 10px -4px rgba(15, 23, 42, 0.18);
 }
 
 /* Respect reduced motion globally */
 @media (prefers-reduced-motion: reduce) {
-  html {
+  html,
+  body {
     scroll-behavior: auto;
+    transition-duration: 0.01ms;
   }
   .nova-wave-ring {
     animation: none;
@@ -514,6 +782,6 @@ textarea::-webkit-resizer {
 
 /* Selection styling */
 ::selection {
-  background: rgba(255, 160, 105, 0.28);
-  color: #f4f3f1;
+  background: rgba(255, 160, 105, 0.32);
+  color: var(--text-primary);
 }

@@ -220,6 +220,17 @@ export function DownloadIcon(props: IconProps) {
   );
 }
 
+export function NewspaperIcon(props: IconProps) {
+  return (
+    <BaseIcon {...props}>
+      <path d="M4.5 5.5a2 2 0 0 1 2-2h11a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2v-13Z" />
+      <path d="M8.5 8h7" />
+      <path d="M8.5 12h7" />
+      <path d="M8.5 16h4" />
+    </BaseIcon>
+  );
+}
+
 export function FaultIcon({ icon, className = "w-5 h-5" }: { icon: FaultIconKey; className?: string }) {
   switch (icon) {
     case "backlight":

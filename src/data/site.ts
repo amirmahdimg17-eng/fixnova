@@ -57,6 +57,7 @@ export const NAV_ITEMS = [
   { id: "request", label: "درخواست", href: "#request-form" },
   { id: "zones", label: "مناطق تهران", href: "#zones" },
   { id: "faq", label: "سوالات", href: "#faq" },
+  { id: "news", label: "اخبار", href: "/news/" },
 ] as const;
 
 export const SERVICE_BOUNDARIES = [

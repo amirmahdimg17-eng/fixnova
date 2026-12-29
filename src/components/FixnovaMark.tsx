@@ -80,7 +80,7 @@ export function FixnovaMark({
   if (framed) {
     return (
       <span
-        className={`inline-flex shrink-0 items-center justify-center rounded-[28%] border border-white/[0.12] bg-[#16161C]/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_10px_28px_-10px_rgba(255,160,105,0.34)] ${className}`}
+        className={`fixnova-mark-frame inline-flex shrink-0 items-center justify-center rounded-[28%] border border-white/[0.12] bg-[#16161C]/90 shadow-[inset_0_1px_0_rgba(255,255,255,0.14),0_10px_28px_-10px_rgba(255,160,105,0.34)] ${className}`}
       >
         <svg
           viewBox="0 0 512 512"

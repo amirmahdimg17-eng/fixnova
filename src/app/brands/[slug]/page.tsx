@@ -125,7 +125,7 @@ export default async function BrandPage({
     <>
       <JsonLd data={structuredData} />
 
-      <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 pt-6 sm:px-6">
+      <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 pt-16 sm:px-6">
         <BrandLogo asHeadingLink compact />
         <a
           href={withBasePath("/")}
