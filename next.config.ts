@@ -1,6 +1,8 @@
+import path from "node:path";
 import type { NextConfig } from "next";
 
 const isCapacitor = process.env.CAPACITOR_BUILD === "true";
+const emptyPolyfillPath = path.resolve(process.cwd(), "src/lib/empty-polyfill.js");
 
 const nextConfig: NextConfig = {
   output: "export",
@@ -8,10 +10,6 @@ const nextConfig: NextConfig = {
   env: {
     NEXT_PUBLIC_BASE_PATH: "",
     NEXT_PUBLIC_IS_CAPACITOR: isCapacitor ? "true" : "false",
-  },
-  experimental: {
-    // Inline Tailwind CSS into HTML to eliminate a separate render-blocking CSS request
-    inlineCss: true,
   },
   compiler: {
     removeConsole: process.env.NODE_ENV === "production",
@@ -33,33 +31,27 @@ const nextConfig: NextConfig = {
         );
       }
 
-      // Consolidate initial JS into one lean bundle while allowing truly lazy
-      // interactive modules (fixnovabot drawer, messenger modal) to load on demand.
-      config.optimization.splitChunks = {
-        chunks: "all",
-        minSize: 20000,
-        maxInitialRequests: 2,
-        maxAsyncRequests: 3,
-        cacheGroups: {
-          default: false,
-          defaultVendors: false,
-          styles: {
-            name: "styles",
-            type: "css/mini-extract",
-            chunks: "all",
-            enforce: true,
-            priority: 200,
-          },
-          appBundle: {
-            name: "app-bundle",
-            chunks: "initial",
-            test: (module: { type?: string }) =>
-              module.type !== "css/mini-extract",
-            enforce: true,
-            priority: 100,
-            reuseExistingChunk: true,
-          },
-        },
+      // Replace Next.js's built-in legacy Baseline polyfills (polyfill-module & polyfill-nomodule)
+      // with an empty no-op file — our browserslist targets modern evergreen browsers only.
+      const polyfillPattern =
+        /[\\/]next[\\/]dist[\\/]build[\\/]polyfills[\\/]polyfill-(module|nomodule)(\.js)?$/;
+
+      config.plugins.push(
+        new webpack.NormalModuleReplacementPlugin(
+          polyfillPattern,
+          emptyPolyfillPath
+        )
+      );
+
+      config.resolve = config.resolve || {};
+      config.resolve.alias = {
+        ...(config.resolve.alias || {}),
+        "next/dist/build/polyfills/polyfill-module": emptyPolyfillPath,
+        "next/dist/build/polyfills/polyfill-module.js": emptyPolyfillPath,
+        "next/dist/build/polyfills/polyfill-nomodule": emptyPolyfillPath,
+        "next/dist/build/polyfills/polyfill-nomodule.js": emptyPolyfillPath,
+        "../build/polyfills/polyfill-module": emptyPolyfillPath,
+        "../build/polyfills/polyfill-nomodule": emptyPolyfillPath,
       };
     }
 

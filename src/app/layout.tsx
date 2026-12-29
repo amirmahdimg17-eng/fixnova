@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Vazirmatn } from "next/font/google";
 import "./globals.css";
 import { AmbientGlowLoader } from "@/components/AmbientGlowLoader";
 import { FixNovaBotLoader } from "@/components/FixNovaBotLoader";
@@ -8,17 +7,6 @@ import { OfflineGuard } from "@/components/OfflineGuard";
 import { NativeShellBridge } from "@/components/NativeShellBridge";
 import { SITE_CONFIG } from "@/data/site";
 import { IS_CAPACITOR_BUILD } from "@/lib/paths";
-
-// Single variable font covering both Persian/Arabic and clean geometric Latin glyphs
-// (eliminates 4 extra .woff2 font requests from Plus Jakarta Sans on restricted networks).
-const vazirmatn = Vazirmatn({
-  subsets: ["arabic"],
-  weight: ["400", "600", "700"],
-  display: "swap",
-  adjustFontFallback: true,
-  variable: "--font-vazirmatn",
-  preload: true,
-});
 
 export const viewport: Viewport = {
   themeColor: "#121216",
@@ -109,10 +97,24 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="fa"
       dir="rtl"
       suppressHydrationWarning
-      className={`${vazirmatn.variable} h-full`}
+      className="h-full"
     >
       <head>
         <meta httpEquiv="Content-Security-Policy" content={CSP_POLICY} />
+        <link
+          rel="preload"
+          href="/fonts/vazirmatn-arabic.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
+        <link
+          rel="preload"
+          href="/fonts/vazirmatn-latin.woff2"
+          as="font"
+          type="font/woff2"
+          crossOrigin="anonymous"
+        />
         <script
           // Synchronous pre-paint theme init to follow OS preference / localStorage with zero FOUC
           dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }}

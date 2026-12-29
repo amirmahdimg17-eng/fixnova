@@ -61,7 +61,7 @@ export function FaqAccordion({
               >
                 <span>{item.question}</span>
                 <span
-                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-[transform,color] duration-[260ms] ease-[cubic-bezier(0.25,1,0.5,1)] ${
+                  className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full border transition-transform duration-[260ms] ease-[cubic-bezier(0.25,1,0.5,1)] ${
                     isOpen
                       ? "rotate-180 border-[#FFA069]/30 bg-[#FFA069]/12 text-[#FFA069]"
                       : "rotate-0 border-white/10 bg-white/[0.04] text-[#FFA069]"

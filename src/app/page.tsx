@@ -132,26 +132,29 @@ export default function HomePage() {
           aria-labelledby="hero-heading"
           className="mx-auto w-full max-w-5xl scroll-mt-28 px-4 pb-16 pt-12 text-center sm:px-6 sm:pb-24 sm:pt-16"
         >
-          <div className="inline-flex items-center gap-2 rounded-full border border-[#FFA069]/25 bg-[#FFA069]/[0.08] px-4 py-1.5 text-xs font-medium text-[#FFB082]">
-            <span className="h-1.5 w-1.5 rounded-full bg-[#FFA069] shadow-[0_0_8px_#FFA069]" />
-            <span>بیش از ۱۷ سال سابقه تخصصی • فقط شهر تهران</span>
+          {/* Layout-stable Hero text block: prevents font swap from shifting HeroCtas vertically (CLS = 0) */}
+          <div className="min-h-[256px] sm:min-h-[252px] md:min-h-[272px]">
+            <div className="inline-flex min-h-[30px] items-center gap-2 rounded-full border border-[#FFA069]/25 bg-[#FFA069]/[0.08] px-4 py-1.5 text-xs font-medium text-[#FFB082]">
+              <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[#FFA069] shadow-[0_0_8px_#FFA069]" />
+              <span>بیش از ۱۷ سال سابقه تخصصی • فقط شهر تهران</span>
+            </div>
+
+            <h1
+              id="hero-heading"
+              className="mx-auto mt-6 min-h-[84px] max-w-4xl text-3xl font-bold leading-[1.4] tracking-tight text-[#F4F3F1] sm:min-h-[100px] sm:text-4xl md:min-h-[130px] md:text-5xl md:leading-[1.35]"
+            >
+              تعمیرات تخصصی تلویزیون در محل{" "}
+              <span className="text-[#FFA069]">در سراسر تهران</span>
+            </h1>
+
+            <p className="mx-auto mt-5 min-h-[96px] max-w-2xl text-sm leading-8 text-[#A6A6B2] sm:min-h-[64px] sm:text-base md:text-lg">
+              تعمیر بک‌لایت، برد پاور، مین‌برد و برد تیکان انواع تلویزیون‌های سامسونگ، ال‌جی، سونی، ایکس‌ویژن و اسنوا{" "}
+              <strong className="font-semibold text-[#F4F3F1]">
+                بدون نیاز به جابه‌جایی دستگاه
+              </strong>{" "}
+              در منزل یا محل کار شما.
+            </p>
           </div>
-
-          <h1
-            id="hero-heading"
-            className="mx-auto mt-6 max-w-4xl text-3xl font-bold leading-[1.4] tracking-tight text-[#F4F3F1] sm:text-4xl md:text-5xl md:leading-[1.35]"
-          >
-            تعمیرات تخصصی تلویزیون در محل{" "}
-            <span className="text-[#FFA069]">در سراسر تهران</span>
-          </h1>
-
-          <p className="mx-auto mt-5 max-w-2xl text-sm leading-8 text-[#A6A6B2] sm:text-base md:text-lg">
-            تعمیر بک‌لایت، برد پاور، مین‌برد و برد تیکان انواع تلویزیون‌های سامسونگ، ال‌جی، سونی، ایکس‌ویژن و اسنوا{" "}
-            <strong className="font-semibold text-[#F4F3F1]">
-              بدون نیاز به جابه‌جایی دستگاه
-            </strong>{" "}
-            در منزل یا محل کار شما.
-          </p>
 
           <HeroCtas />
 

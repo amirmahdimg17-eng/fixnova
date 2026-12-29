@@ -335,7 +335,7 @@ export function ThemeSwitcher({ className = "" }: { className?: string } = {}) {
         {/* Passive end-cap anchor dots hinting at Moon (left) and Sun (right) */}
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute left-3 h-1.5 w-1.5 rounded-full transition-opacity"
+          className="pointer-events-none absolute left-3 h-1.5 w-1.5 rounded-full"
           style={{
             backgroundColor: "rgb(203, 213, 225)",
             opacity: lerp(0.15, 0.55, t),
@@ -343,7 +343,7 @@ export function ThemeSwitcher({ className = "" }: { className?: string } = {}) {
         />
         <span
           aria-hidden="true"
-          className="pointer-events-none absolute right-3 h-1.5 w-1.5 rounded-full transition-opacity"
+          className="pointer-events-none absolute right-3 h-1.5 w-1.5 rounded-full"
           style={{
             backgroundColor: "#FFA069",
             opacity: lerp(0.55, 0.15, t),
