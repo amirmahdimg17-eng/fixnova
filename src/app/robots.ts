@@ -8,7 +8,14 @@ export default function robots(): MetadataRoute.Robots {
     rules: [
       {
         userAgent: "*",
-        allow: "/",
+        allow: [
+          "/",
+          "/favicon.ico",
+          "/favicon-*.png",
+          "/icon-*.png",
+          "/apple-touch-icon.png",
+          "/images/",
+        ],
       },
     ],
     sitemap: `${SITE_CONFIG.domain}/sitemap.xml`,

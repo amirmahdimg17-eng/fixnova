@@ -14,19 +14,43 @@ import {
   ShieldCheckIcon,
   WrenchIcon,
 } from "@/components/icons";
+import { BRANDS } from "@/data/brands";
 import { HOME_FAQS } from "@/data/faqs";
 import { SITE_CONFIG } from "@/data/site";
 
 const structuredData = [
   {
     "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": `${SITE_CONFIG.domain}/#website`,
+    name: "فیکس نوا",
+    alternateName: ["FixNova", "fixnova"],
+    url: `${SITE_CONFIG.domain}/`,
+    inLanguage: "fa-IR",
+    publisher: {
+      "@id": `${SITE_CONFIG.domain}/#localbusiness`,
+    },
+  },
+  {
+    "@context": "https://schema.org",
     "@type": "LocalBusiness",
     "@id": `${SITE_CONFIG.domain}/#localbusiness`,
-    name: "فیکس نوا (fixnova) — تعمیرات تخصصی تلویزیون در محل تهران",
-    alternateName: "fixnova",
+    name: "فیکس نوا",
+    alternateName: [
+      "FixNova",
+      "fixnova",
+      "فیکس نوا — تعمیرات تخصصی تلویزیون در محل تهران",
+    ],
     description:
-      "مرکز تخصصی تعمیر تلویزیون در محل در سراسر تهران با بیش از ۱۷ سال سابقه. تعمیر بک‌لایت، برد پاور، مین‌برد و تیکان بدون جابه‌جایی. تعمیر و تعویض پنل انجام نمی‌شود.",
-    url: SITE_CONFIG.domain,
+      "مرکز تخصصی تعمیر تلویزیون در محل در سراسر تهران با بیش از ۱۷ سال سابقه. تعمیر بک‌لایت، برد پاور، مین‌برد و تیکان سامسونگ، ال‌جی، سونی، ایکس‌ویژن و اسنوا بدون جابه‌جایی. تعمیر و تعویض پنل انجام نمی‌شود.",
+    url: `${SITE_CONFIG.domain}/`,
+    logo: {
+      "@type": "ImageObject",
+      url: `${SITE_CONFIG.domain}/icon-512.png`,
+      width: 512,
+      height: 512,
+    },
+    image: `${SITE_CONFIG.domain}/icon-512.png`,
     telephone: SITE_CONFIG.phoneIntl,
     priceRange: "$$",
     areaServed: {
@@ -63,11 +87,20 @@ const structuredData = [
       areaServed: "IR",
       availableLanguage: ["fa", "Persian"],
     },
+    knowsAbout: [
+      "تعمیر تلویزیون در محل",
+      "تعمیر بک‌لایت تلویزیون",
+      "تعمیر برد پاور تلویزیون",
+      "تعمیر مین‌برد تلویزیون",
+      "تعمیر برد تیکان تلویزیون",
+      ...BRANDS.map((brand) => `تعمیر تلویزیون ${brand.nameFa}`),
+    ],
   },
   {
     "@context": "https://schema.org",
     "@type": "Service",
-    serviceType: "تعمیرات تخصصی تلویزیون در محل تهران",
+    name: "تعمیر تلویزیون در محل تهران",
+    serviceType: "تعمیر تلویزیون در محل",
     provider: {
       "@id": `${SITE_CONFIG.domain}/#localbusiness`,
     },
@@ -75,6 +108,11 @@ const structuredData = [
       "@type": "City",
       name: "تهران",
     },
+    brand: BRANDS.map((brand) => ({
+      "@type": "Brand",
+      name: brand.nameEn,
+      alternateName: brand.nameFa,
+    })),
     hasOfferCatalog: {
       "@type": "OfferCatalog",
       name: "خدمات تعمیر تخصصی تلویزیون فیکس نوا",
@@ -106,7 +144,7 @@ const structuredData = [
         "@type": "ListItem",
         position: 1,
         name: "فیکس نوا",
-        item: SITE_CONFIG.domain,
+        item: `${SITE_CONFIG.domain}/`,
       },
     ],
   },
