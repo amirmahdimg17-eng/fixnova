@@ -67,7 +67,7 @@ function readInitialTheme(): ThemeMode {
  * - Plain taps (< 12px movement) are ignored intentionally.
  * - Follows system prefers-color-scheme live until the user manually drags & commits.
  */
-export function ThemeSwitcher() {
+export function ThemeSwitcher({ className = "" }: { className?: string } = {}) {
   const maskId = useId().replace(/:/g, "");
   const trackRef = useRef<HTMLDivElement | null>(null);
   const rafRef = useRef<number | null>(null);
@@ -86,13 +86,13 @@ export function ThemeSwitcher() {
     pointerId: -1,
     startX: 0,
     startT: 0,
-    maxTravel: 44,
+    maxTravel: 36,
     movedPx: 0,
     exceededThreshold: false,
   });
 
   const [t, setT] = useState<number>(0);
-  const [maxTravel, setMaxTravel] = useState<number>(44);
+  const [maxTravel, setMaxTravel] = useState<number>(36);
   const [isDragging, setIsDragging] = useState(false);
 
   const cancelRaf = useCallback(() => {
@@ -168,7 +168,7 @@ export function ThemeSwitcher() {
     if (!track) return;
 
     const measure = () => {
-      const handleSize = window.innerWidth < 640 ? 28 : 30;
+      const handleSize = window.innerWidth < 640 ? 26 : 30;
       const pad = 4;
       const nextTravel = Math.max(24, track.clientWidth - handleSize - pad * 2);
       setMaxTravel(nextTravel);
@@ -304,10 +304,7 @@ export function ThemeSwitcher() {
   const rayRotate = lerp(-50, 0, rayProgress);
 
   return (
-    <div
-      className="fixed right-3 z-[45] sm:right-5"
-      style={{ top: "calc(0.75rem + env(safe-area-inset-top, 0px))" }}
-    >
+    <div className={`inline-flex shrink-0 items-center ${className}`}>
       <div
         ref={trackRef}
         dir="ltr"
@@ -324,7 +321,7 @@ export function ThemeSwitcher() {
         onPointerUp={finishDrag}
         onPointerCancel={finishDrag}
         onKeyDown={onKeyDown}
-        className="theme-capsule relative flex h-[36px] w-[82px] cursor-grab items-center rounded-full p-1 active:cursor-grabbing sm:h-[38px] sm:w-[86px]"
+        className="theme-capsule relative flex h-[34px] w-[70px] cursor-grab items-center rounded-full p-1 active:cursor-grabbing sm:h-[38px] sm:w-[84px]"
       >
         {/* Subtle ambient track tint interpolating from cool moon slate to warm pastel sun */}
         <span
@@ -356,7 +353,7 @@ export function ThemeSwitcher() {
         {/* Draggable circular handle holding the continuously morphing SVG icon */}
         <span
           aria-hidden="true"
-          className="pointer-events-none relative z-10 flex h-[28px] w-[28px] items-center justify-center rounded-full sm:h-[30px] sm:w-[30px]"
+          className="pointer-events-none relative z-10 flex h-[26px] w-[26px] items-center justify-center rounded-full sm:h-[30px] sm:w-[30px]"
           style={{
             transform: `translate3d(${handleX.toFixed(2)}px, 0, 0) scale(${isDragging ? 1.07 : 1})`,
             background: lerpColor([28, 28, 36], [255, 255, 255], t),

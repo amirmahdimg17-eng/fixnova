@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { NAV_ITEMS } from "@/data/site";
 import { withBasePath } from "@/lib/paths";
+import { ThemeSwitcher } from "./ThemeSwitcher";
 import {
   ClipboardIcon,
   HelpCircleIcon,
@@ -226,83 +227,95 @@ export function FloatingNav({ initialActive }: FloatingNavProps = {}) {
   };
 
   return (
-    <nav
-      aria-label="منوی ناوبری اصلی"
-      className="sticky z-40 mx-auto mt-3 w-fit max-w-[calc(100vw-1.5rem)]"
+    <div
+      className="sticky z-40 mx-auto mt-3 w-full max-w-6xl px-2.5 sm:px-6"
       style={{ top: "calc(0.75rem + env(safe-area-inset-top, 0px))" }}
-      onMouseLeave={() => setHoveredSection(null)}
     >
       <div
-        ref={dockRef}
-        className="glass-dock relative flex items-center gap-0.5 rounded-full p-1.5 overflow-x-auto"
-        style={{ scrollbarWidth: "none" }}
+        dir="rtl"
+        className="flex w-full items-center justify-center gap-2 sm:gap-3"
       >
-        {/* Single persistent liquid glass bubble + top Pastel Orange LED indicator */}
-        <span
-          aria-hidden="true"
-          className={`nav-glide-bubble pointer-events-none absolute bottom-1.5 left-0 top-1.5 rounded-full ${
-            indicator.ready ? "nav-glide-bubble-animated" : ""
-          }`}
-          style={{
-            transform: `translate3d(${indicator.x}px, 0, 0)`,
-            width: `${indicator.width}px`,
-            opacity: indicator.visible ? 1 : 0,
-          }}
-        >
-          <span className="led-cone absolute inset-x-0 top-0 h-full rounded-full" />
-          <span className="absolute left-1/2 top-0 h-[2.5px] w-7 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FFA069] shadow-[0_0_8px_2px_rgba(255,160,105,0.75)]" />
-        </span>
+        {/* Coordinated inline Moon-to-Sun theme switcher — sits cleanly on the right in RTL, zero overlap */}
+        <ThemeSwitcher className="shrink-0" />
 
-        {NAV_ITEMS.map((item) => {
-          const isHighlighted = targetSection === item.id;
-          const showStaticPill = !indicator.visible && isHighlighted;
-          return (
-            <a
-              key={item.id}
-              ref={(el) => {
-                itemRefs.current[item.id] = el;
-              }}
-              href={resolveHref(item)}
-              onMouseEnter={() => setHoveredSection(item.id)}
-              onFocus={() => setHoveredSection(item.id)}
-              onBlur={() => setHoveredSection(null)}
-              onClick={(e) => handleLinkClick(e, item.id)}
-              className={`group relative z-10 flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-2 text-xs font-medium transition-colors duration-200 sm:px-3 sm:text-[13px] ${
-                isHighlighted
-                  ? "text-[#F4F3F1]"
-                  : "text-[#9E9EA8] hover:bg-white/[0.06] hover:text-[#F4F3F1]"
-              } ${
-                showStaticPill
-                  ? "border border-white/15 bg-white/[0.08] shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]"
-                  : ""
+        <nav
+          aria-label="منوی ناوبری اصلی"
+          className="min-w-0 max-w-full shrink"
+          onMouseLeave={() => setHoveredSection(null)}
+        >
+          <div
+            ref={dockRef}
+            className="glass-dock relative flex items-center gap-0.5 overflow-x-auto rounded-full p-1 sm:p-1.5"
+            style={{ scrollbarWidth: "none" }}
+          >
+            {/* Single persistent liquid glass bubble + top Pastel Orange LED indicator */}
+            <span
+              aria-hidden="true"
+              className={`nav-glide-bubble pointer-events-none absolute bottom-1 left-0 top-1 rounded-full sm:bottom-1.5 sm:top-1.5 ${
+                indicator.ready ? "nav-glide-bubble-animated" : ""
               }`}
-              aria-current={activeSection === item.id ? "page" : undefined}
+              style={{
+                transform: `translate3d(${indicator.x}px, 0, 0)`,
+                width: `${indicator.width}px`,
+                opacity: indicator.visible ? 1 : 0,
+              }}
             >
-              {showStaticPill && (
-                <>
+              <span className="led-cone absolute inset-x-0 top-0 h-full rounded-full" />
+              <span className="absolute left-1/2 top-0 h-[2.5px] w-6 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FFA069] shadow-[0_0_8px_2px_rgba(255,160,105,0.75)] sm:w-7" />
+            </span>
+
+            {NAV_ITEMS.map((item) => {
+              const isHighlighted = targetSection === item.id;
+              const showStaticPill = !indicator.visible && isHighlighted;
+              return (
+                <a
+                  key={item.id}
+                  ref={(el) => {
+                    itemRefs.current[item.id] = el;
+                  }}
+                  href={resolveHref(item)}
+                  onMouseEnter={() => setHoveredSection(item.id)}
+                  onFocus={() => setHoveredSection(item.id)}
+                  onBlur={() => setHoveredSection(null)}
+                  onClick={(e) => handleLinkClick(e, item.id)}
+                  className={`group relative z-10 flex items-center gap-1.5 whitespace-nowrap rounded-full px-2 py-2 text-xs font-medium transition-colors duration-200 sm:px-3 sm:text-[13px] ${
+                    isHighlighted
+                      ? "text-[#F4F3F1]"
+                      : "text-[#9E9EA8] hover:bg-white/[0.06] hover:text-[#F4F3F1]"
+                  } ${
+                    showStaticPill
+                      ? "border border-white/15 bg-white/[0.08] shadow-[inset_0_1px_0_rgba(255,255,255,0.16)]"
+                      : ""
+                  }`}
+                  aria-current={activeSection === item.id ? "page" : undefined}
+                >
+                  {showStaticPill && (
+                    <>
+                      <span
+                        aria-hidden="true"
+                        className="led-cone pointer-events-none absolute inset-x-0 top-0 h-full rounded-full"
+                      />
+                      <span
+                        aria-hidden="true"
+                        className="pointer-events-none absolute left-1/2 top-0 h-[2.5px] w-6 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FFA069] shadow-[0_0_8px_2px_rgba(255,160,105,0.75)] sm:w-7"
+                      />
+                    </>
+                  )}
                   <span
-                    aria-hidden="true"
-                    className="led-cone pointer-events-none absolute inset-x-0 top-0 h-full rounded-full"
-                  />
-                  <span
-                    aria-hidden="true"
-                    className="pointer-events-none absolute left-1/2 top-0 h-[2.5px] w-7 -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FFA069] shadow-[0_0_8px_2px_rgba(255,160,105,0.75)]"
-                  />
-                </>
-              )}
-              <span
-                className={`icon-tactile relative z-10 transition-colors duration-200 ${
-                  isHighlighted ? "text-[#FFA069]" : "text-[#9E9EA8] group-hover:text-[#FFB082]"
-                }`}
-              >
-                <NavIcon id={item.id} />
-              </span>
-              <span className="relative z-10 hidden sm:inline">{item.label}</span>
-              <span className="sr-only sm:hidden">{item.label}</span>
-            </a>
-          );
-        })}
+                    className={`icon-tactile relative z-10 transition-colors duration-200 ${
+                      isHighlighted ? "text-[#FFA069]" : "text-[#9E9EA8] group-hover:text-[#FFB082]"
+                    }`}
+                  >
+                    <NavIcon id={item.id} />
+                  </span>
+                  <span className="relative z-10 hidden sm:inline">{item.label}</span>
+                  <span className="sr-only sm:hidden">{item.label}</span>
+                </a>
+              );
+            })}
+          </div>
+        </nav>
       </div>
-    </nav>
+    </div>
   );
 }

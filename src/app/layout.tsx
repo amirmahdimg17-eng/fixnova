@@ -7,7 +7,6 @@ import { FixNovaBotLoader } from "@/components/FixNovaBotLoader";
 import { LaunchSplash } from "@/components/LaunchSplash";
 import { OfflineGuard } from "@/components/OfflineGuard";
 import { NativeShellBridge } from "@/components/NativeShellBridge";
-import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 import { SITE_CONFIG } from "@/data/site";
 import { IS_CAPACITOR_BUILD } from "@/lib/paths";
 
@@ -140,7 +139,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <LaunchSplash />
         <NativeShellBridge />
         <OfflineGuard />
-        <ThemeSwitcher />
         {/* Strictly isolated fixed ambient background glow canvas */}
         <div aria-hidden="true" className="bg-ambient-canvas" />
         <AmbientGlowLoader />

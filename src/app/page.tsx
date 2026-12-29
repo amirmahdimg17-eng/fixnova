@@ -118,7 +118,7 @@ export default function HomePage() {
       <JsonLd data={structuredData} />
 
       {/* Instant-paint top brand header (LCP = opacity: 1) */}
-      <header id="top" className="mx-auto w-full max-w-6xl px-4 pt-14 text-center sm:px-6 sm:pt-10">
+      <header id="top" className="mx-auto w-full max-w-6xl px-4 pt-7 text-center sm:px-6 sm:pt-10">
         <BrandLogo />
       </header>
 

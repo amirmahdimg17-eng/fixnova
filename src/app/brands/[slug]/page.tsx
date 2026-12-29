@@ -6,6 +6,7 @@ import { Footer } from "@/components/Footer";
 import { JsonLd } from "@/components/JsonLd";
 import { RepairFormSection } from "@/components/RepairFormSection";
 import { ScrollReveal } from "@/components/ScrollReveal";
+import { ThemeSwitcher } from "@/components/ThemeSwitcher";
 import {
   ArrowLeftIcon,
   BrandBadgeMark,
@@ -125,15 +126,19 @@ export default async function BrandPage({
     <>
       <JsonLd data={structuredData} />
 
-      <header className="mx-auto flex w-full max-w-6xl items-center justify-between px-4 pt-16 sm:px-6">
+      <header className="mx-auto flex w-full max-w-6xl items-center justify-between gap-3 px-4 pt-6 sm:px-6 sm:pt-8">
         <BrandLogo asHeadingLink compact />
-        <a
-          href={withBasePath("/")}
-          className="glass-pill inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-medium text-[#F4F3F1] transition-colors hover:border-[#FFA069]/35 hover:text-[#FFB082]"
-        >
-          <span>بازگشت به صفحه اصلی</span>
-          <ArrowLeftIcon className="h-3.5 w-3.5" />
-        </a>
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <ThemeSwitcher />
+          <a
+            href={withBasePath("/")}
+            className="glass-pill inline-flex items-center gap-1.5 rounded-full px-3.5 py-2 text-xs font-medium text-[#F4F3F1] transition-colors hover:border-[#FFA069]/35 hover:text-[#FFB082] sm:px-4"
+          >
+            <span className="hidden sm:inline">بازگشت به صفحه اصلی</span>
+            <span className="sm:hidden">خانه</span>
+            <ArrowLeftIcon className="h-3.5 w-3.5" />
+          </a>
+        </div>
       </header>
 
       <main id="main-content" className="flex-1">
