@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { preload } from "react-dom";
 import "./globals.css";
 import { AmbientGlowLoader } from "@/components/AmbientGlowLoader";
 import { FixNovaBotLoader } from "@/components/FixNovaBotLoader";
@@ -92,6 +93,18 @@ const CSP_POLICY = [
 const THEME_INIT_SCRIPT = `(function(){try{var s=localStorage.getItem("fixnova-theme");var t=(s==="light"||s==="dark")?s:(window.matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light");document.documentElement.dataset.theme=t;}catch(e){document.documentElement.dataset.theme="dark";}})();`;
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
+  preload("/fonts/vazirmatn-arabic.woff2", {
+    as: "font",
+    type: "font/woff2",
+    crossOrigin: "anonymous",
+    fetchPriority: "high",
+  });
+  preload("/fonts/vazirmatn-latin.woff2", {
+    as: "font",
+    type: "font/woff2",
+    crossOrigin: "anonymous",
+  });
+
   return (
     <html
       lang="fa"
@@ -101,20 +114,6 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <meta httpEquiv="Content-Security-Policy" content={CSP_POLICY} />
-        <link
-          rel="preload"
-          href="/fonts/vazirmatn-arabic.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
-        />
-        <link
-          rel="preload"
-          href="/fonts/vazirmatn-latin.woff2"
-          as="font"
-          type="font/woff2"
-          crossOrigin="anonymous"
-        />
         <script
           // Synchronous pre-paint theme init to follow OS preference / localStorage with zero FOUC
           dangerouslySetInnerHTML={{ __html: THEME_INIT_SCRIPT }}

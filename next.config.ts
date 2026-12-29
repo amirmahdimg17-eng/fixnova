@@ -11,6 +11,9 @@ const nextConfig: NextConfig = {
     NEXT_PUBLIC_BASE_PATH: "",
     NEXT_PUBLIC_IS_CAPACITOR: isCapacitor ? "true" : "false",
   },
+  experimental: {
+    inlineCss: true,
+  },
   compiler: {
     removeConsole: process.env.NODE_ENV === "production",
   },
