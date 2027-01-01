@@ -18,6 +18,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_CONFIG.domain),
+  applicationName: "فیکس نوا",
   title: {
     default: "فیکس نوا (fixnova) | تعمیرات تخصصی تلویزیون در محل در تهران (+۱۷ سال سابقه)",
     template: "%s | فیکس نوا",
@@ -37,12 +38,12 @@ export const metadata: Metadata = {
   alternates: {
     canonical: SITE_CONFIG.domain,
   },
+  manifest: "/site.webmanifest",
   icons: {
     icon: [
-      { url: "/favicon.ico", sizes: "16x16 32x32 48x48", type: "image/x-icon" },
       { url: "/favicon-48x48.png", sizes: "48x48", type: "image/png" },
       { url: "/favicon-96x96.png", sizes: "96x96", type: "image/png" },
-      { url: "/logo-solid.svg", sizes: "any", type: "image/svg+xml" },
+      { url: "/favicon-144x144.png", sizes: "144x144", type: "image/png" },
     ],
     shortcut: [{ url: "/favicon.ico", type: "image/x-icon" }],
     apple: [
@@ -53,7 +54,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "fa_IR",
     url: SITE_CONFIG.domain,
-    siteName: "فیکس نوا | fixnova",
+    siteName: "فیکس نوا",
     title: "فیکس نوا | تعمیرات تخصصی تلویزیون در محل تهران",
     description:
       "بیش از ۱۷ سال سابقه تعمیر تخصصی تلویزیون در محل در سراسر تهران. بدون جابه‌جایی، بدون خدمات تعمیر یا تعویض پنل.",

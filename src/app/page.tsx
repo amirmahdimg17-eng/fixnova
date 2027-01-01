@@ -24,7 +24,7 @@ const structuredData = [
     "@type": "WebSite",
     "@id": `${SITE_CONFIG.domain}/#website`,
     name: "فیکس نوا",
-    alternateName: ["FixNova", "fixnova"],
+    alternateName: ["FixNova", "فیکس‌نوا", "fixnova.ir"],
     url: `${SITE_CONFIG.domain}/`,
     inLanguage: "fa-IR",
     publisher: {
